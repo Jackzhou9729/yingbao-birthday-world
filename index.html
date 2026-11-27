@@ -1,349 +1,569 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#dcefff">
-  <meta name="description" content="一份写给莹宝的中秋祝福。愿月圆、人安、事事顺遂。">
-  <meta property="og:title" content="中秋安康 · 莹宝">
-  <meta property="og:description" content="愿今晚月圆，愿莹宝平安顺遂。">
-  <title>中秋安康 · 莹宝</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2334526d'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23fff3d9'/%3E%3Ccircle cx='39' cy='25' r='2' fill='%23c5842e'/%3E%3Ccircle cx='26' cy='38' r='3' fill='%23c5842e' opacity='.55'/%3E%3C/svg%3E" type="image/svg+xml">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1c5a86" />
+  <title>莹宝亲启｜一封信与三份偏爱</title>
   <style>
     :root {
-      --text-main: #34526d;
-      --text-muted: #687f94;
-      --text-soft: #8194a5;
-      --warm-main: #c5842e;
-      --warm-dark: #81511d;
-      --cream: #fff9ed;
-      --paper: rgba(255, 251, 241, .78);
-      --sky-1: #dcefff;
-      --sky-2: #fff2d9;
-      --blue-hour-1: #b9cad8;
-      --blue-hour-2: #788fa6;
-      --night-1: #263b55;
-      --night-2: #07111f;
-      --line: rgba(52, 82, 109, .15);
-      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
-      --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-      --ease: cubic-bezier(.22, .61, .36, 1);
+      --navy: #17496f;
+      --blue: #2d78a8;
+      --soft-blue: #dceff3;
+      --yellow: #f4d879;
+      --pale-yellow: #fff7df;
+      --paper: #fffdf8;
+      --ink: #234b66;
+      --muted: #6d8492;
+      --line: rgba(23, 73, 111, .13);
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--night-2); }
-    body { margin: 0; overflow-x: hidden; color: var(--text-main); background: var(--night-2); font-family: var(--sans); font-size: 16px; line-height: 1.95; }
-    button { font: inherit; color: inherit; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--warm-main); outline-offset: 4px; }
-    ::selection { background: rgba(197, 132, 46, .2); }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
-    .screen, .chapter { position: relative; isolation: isolate; overflow: hidden; }
-    .screen { min-height: 100svh; }
-    .container { width: min(1040px, calc(100% - 44px)); margin: 0 auto; position: relative; z-index: 1; }
-    .progress { position: fixed; z-index: 50; inset: 0 0 auto; width: 0; height: 1px; opacity: .5; background: var(--warm-main); transition: width .2s linear; }
-    .music { position: fixed; z-index: 45; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); width: 38px; height: 38px; padding: 0; border: 1px solid rgba(52,82,109,.18); border-radius: 50%; background: rgba(255,255,255,.45); color: var(--warm-dark); cursor: pointer; font-size: 17px; line-height: 1; transition: box-shadow .6s ease, background .45s ease, transform .45s var(--ease); }
-    .music:hover, .music.on { background: rgba(255,255,255,.62); box-shadow: 0 0 0 5px rgba(197,132,46,.06), 0 5px 20px rgba(52,82,109,.1); transform: translateY(-1px); }
-    .bg-music { display: none; }
-    .stars, .stars::before { position: absolute; inset: 0; pointer-events: none; content: ""; }
-    .stars { opacity: .22; background-image: radial-gradient(circle at 12% 25%, rgba(255,249,220,.85) 0 1px, transparent 1.5px), radial-gradient(circle at 78% 17%, rgba(255,249,220,.7) 0 1px, transparent 1.5px), radial-gradient(circle at 30% 70%, rgba(255,249,220,.55) 0 1px, transparent 1.5px), radial-gradient(circle at 90% 73%, rgba(255,249,220,.7) 0 1px, transparent 1.5px); background-size: 280px 240px, 360px 310px, 240px 300px, 430px 360px; }
-    .stars::before { opacity: .32; background-image: radial-gradient(circle at 54% 38%, rgba(255,255,255,.78) 0 1px, transparent 1.5px), radial-gradient(circle at 8% 84%, rgba(255,255,255,.52) 0 1px, transparent 1.5px); background-size: 390px 280px, 300px 360px; animation: stars-drift 34s linear infinite; }
-    .night-stars { opacity: .35; }
-    @keyframes stars-drift { to { transform: translate3d(10px, -7px, 0); } }
-    .floral-ribbon { width: 180px; height: 30px; color: rgba(185,128,54,.65); }
-    .floral-ribbon svg { display: block; width: 100%; height: 100%; }
-    .moon { position: relative; width: clamp(190px, 25vw, 320px); aspect-ratio: 1; background: url("moon-cute.png") center / contain no-repeat; filter: drop-shadow(0 0 24px rgba(255,240,196,.25)) drop-shadow(0 0 75px rgba(244,215,150,.13)) drop-shadow(0 0 180px rgba(244,215,150,.07)); animation: moon-breathe 8s ease-in-out infinite; }
-    @keyframes moon-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
-    .moon-button { display: block; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .intro { display: grid; place-items: center; padding: max(48px, 7svh) 22px 70px; text-align: center; background: linear-gradient(155deg, #dcefff 0%, #f7fbff 42%, #fff3d9 78%, #ffe4c5 100%); }
-    .intro-content { display: flex; width: min(760px, 100%); align-items: center; flex-direction: column; gap: clamp(16px, 2.8svh, 27px); }
-    .intro-title { color: var(--text-main); font-family: var(--serif); font-size: clamp(40px, 6vw, 68px); font-weight: 400; line-height: 1.35; letter-spacing: .08em; text-wrap: balance; }
-    .intro-title span { display: inline-block; transform: scale(1.05); transform-origin: center; }
-    .intro-copy { color: var(--warm-dark); font-family: var(--serif); font-size: clamp(20px, 2.8vw, 27px); line-height: 1.8; }
-    .gold-button { min-height: 48px; padding: 10px 25px; border: 1px solid rgba(197,132,46,.55); border-radius: 999px; background: rgba(255,255,255,.36); color: var(--warm-dark); cursor: pointer; transition: transform .5s var(--ease), background .5s ease, box-shadow .5s ease; }
-    .gold-button:hover { background: rgba(255,255,255,.62); box-shadow: 0 12px 28px rgba(197,132,46,.12); transform: translateY(-2px); }
-    .intro-note { color: var(--text-muted); font-size: 13px; letter-spacing: .08em; }
-    .scroll-cue { position: absolute; bottom: 18px; left: 50%; color: rgba(52,82,109,.55); font-size: 12px; letter-spacing: .18em; transform: translateX(-50%); }
-    .scroll-cue::after { display: block; color: rgba(197,132,46,.55); content: "↓"; font-size: 19px; line-height: 1.35; text-align: center; animation: cue-bob 2.6s ease-in-out infinite; }
-    @keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
-    .story { display: grid; place-items: center; min-height: 100svh; padding: 86px 0; text-align: center; background: linear-gradient(180deg, #cfe7f5 0%, #eaf2f5 45%, #f5e5c8 100%); }
-    .story .moon { width: clamp(180px, 23vw, 280px); margin: 0 auto 35px; }
-    .story-copy { position: relative; display: grid; min-height: 220px; place-items: center; }
-    .story-line { position: absolute; width: min(760px, 100%); padding: 0 8px; color: var(--warm-dark); font-family: var(--serif); font-size: clamp(22px, 3.4vw, 36px); line-height: 1.9; opacity: 0; transform: translateY(12px); pointer-events: none; }
-    .story-line.active { position: relative; opacity: 1; transform: translateY(0); animation: soft-in .8s var(--ease) both; pointer-events: auto; }
-    .story-line.emphasis { font-size: clamp(40px, 6vw, 56px); letter-spacing: .12em; color: var(--warm-dark); }
-    .story-actions { margin-top: 32px; }
-    .next-line { min-height: 44px; padding: 7px 20px; border: 0; border-bottom: 1px solid rgba(129,81,29,.38); background: transparent; color: var(--warm-dark); cursor: pointer; transition: border-color .45s ease, transform .45s var(--ease); }
-    .next-line:hover { border-color: var(--warm-main); transform: translateY(-2px); }
-    .chapter { padding: clamp(100px, 13vw, 150px) 0; }
-    .container { width: min(1040px, calc(100% - 44px)); margin: 0 auto; position: relative; z-index: 1; }
-    .chapter-intro { max-width: 650px; margin: 0 auto 50px; text-align: center; }
-    .chapter-title { color: var(--text-main); font-size: clamp(32px, 5vw, 52px); line-height: 1.4; letter-spacing: .07em; }
-    .chapter-lead { margin-top: 18px; color: var(--text-muted); font-family: var(--serif); font-size: 18px; line-height: 2; }
-    .gallery { background: linear-gradient(180deg, #d9e5eb 0%, #cbd9e2 52%, #b9cad8 100%); }
-    .gallery-grid { display: grid; width: min(900px, 100%); margin: 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 34px; }
-    .gallery-item { min-width: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-align: left; transition: transform .6s var(--ease); }
-    .gallery-item:nth-child(2), .gallery-item:nth-child(4) { transform: translateY(30px); }
-    .gallery-item:hover { transform: translateY(-2px); }
-    .gallery-item:nth-child(2):hover, .gallery-item:nth-child(4):hover { transform: translateY(28px); }
-    .gallery-frame { display: block; overflow: hidden; border-radius: 10px; background: rgba(255,255,255,.28); box-shadow: 0 20px 45px rgba(63,116,163,.11); }
-    .gallery-photo { display: block; width: 100%; aspect-ratio: 4 / 5; border: 0; object-fit: cover; filter: brightness(.97) saturate(.94); transition: transform .6s var(--ease), filter .6s ease; }
-    .gallery-item:hover .gallery-photo, .gallery-item:focus-visible .gallery-photo { filter: brightness(1) saturate(1); transform: scale(1.012); }
-    .gallery-caption { display: block; padding-top: 10px; color: var(--text-main); font-family: var(--serif); font-size: 17px; line-height: 1.6; }
-    .gallery-detail { display: block; max-height: 0; margin-top: 0; overflow: hidden; color: var(--text-muted); font-family: var(--serif); font-size: 15px; line-height: 1.8; opacity: 0; transform: translateY(8px); transition: max-height .45s ease, margin .45s ease, opacity .45s ease, transform .45s var(--ease); }
-    .gallery-item.is-open .gallery-detail { max-height: 120px; margin-top: 4px; opacity: 1; transform: translateY(0); }
-    .letter-stage { background: linear-gradient(180deg, #b9cad8 0%, #9fb5c6 45%, #788fa6 100%); }
-    .letter-wrap { position: relative; }
-    .letter-wrap::after { position: absolute; top: -20px; right: 4%; width: 30px; height: 30px; border: 1.5px solid rgba(255,249,237,.58); border-top-color: transparent; border-left-color: transparent; border-radius: 50%; content: ""; opacity: .25; transform: rotate(-45deg); }
-    .letter { width: min(620px, 100%); margin: 0 auto; padding: 56px 62px; border-radius: 3px; background: var(--paper); box-shadow: 0 30px 80px rgba(35,55,70,.12); }
-    .letter h3 { color: var(--warm-dark); font-size: 25px; }
-    .letter-body { margin-top: 28px; color: #5c6f7e; font-family: var(--serif); font-size: 18px; line-height: 2.05; }
-    .letter-body p + p { margin-top: 22px; }
-    .letter-body strong { color: var(--warm-dark); font-weight: 400; }
-    .signature { margin-top: 42px; color: var(--warm-dark); font-family: var(--serif); font-size: 17px; line-height: 1.9; text-align: right; }
-    .ending { display: grid; place-items: center; min-height: 100svh; padding: 100px 0; text-align: center; background: radial-gradient(circle at 50% 28%, rgba(247,226,173,.13), transparent 30%), linear-gradient(180deg, #243954 0%, #12233a 48%, #07101e 100%); }
-    .ending .moon { width: clamp(180px, 21vw, 260px); margin: 0 auto 48px; filter: drop-shadow(0 0 30px rgba(255,240,196,.34)) drop-shadow(0 0 92px rgba(244,215,150,.19)); }
-    .ending-copy { max-width: 760px; margin: 0 auto; color: #f3ead5; font-family: var(--serif); font-size: clamp(20px, 3.1vw, 30px); line-height: 2; }
-    .ending-step { display: block; opacity: 0; transform: translateY(14px); }
-    .ending-copy.play .ending-step { animation: soft-in .8s var(--ease) forwards; }
-    .ending-copy.play .ending-step:nth-child(1) { animation-delay: .1s; }
-    .ending-copy.play .ending-step:nth-child(2) { animation-delay: 1.7s; }
-    .ending-copy.play .ending-step:nth-child(3) { animation-delay: 3.5s; }
-    .ending-copy.play .ending-step:nth-child(4) { animation-delay: 5.8s; }
-    .ending-copy.play .ending-step:nth-child(5) { animation-delay: 7.3s; }
-    .ending-copy.play .ending-step:nth-child(6) { animation-delay: 9.2s; }
-    .ending-copy strong { display: block; margin: 25px 0 12px; color: #ffe9af; font-size: clamp(34px, 5vw, 52px); font-weight: 400; line-height: 1.45; }
-    .ending-copy em { display: block; margin-top: 30px; color: rgba(243,234,213,.62); font-size: 16px; font-style: normal; letter-spacing: .12em; }
-    .toast { position: fixed; z-index: 60; bottom: 28px; left: 50%; max-width: min(340px, calc(100% - 40px)); padding: 12px 17px; border: 1px solid rgba(197,132,46,.18); border-radius: 12px; background: rgba(255,255,255,.86); box-shadow: 0 15px 40px rgba(35,55,70,.15); color: #5c4938; font-family: var(--serif); font-size: 15px; line-height: 1.7; opacity: 0; pointer-events: none; transform: translate(-50%, 14px); transition: opacity .4s ease, transform .4s var(--ease); white-space: pre-line; backdrop-filter: blur(14px); }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    @keyframes soft-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @media (max-width: 650px) {
-      .container { width: min(100% - 32px, 620px); }
-      .intro { padding: 48px 16px 64px; }
-      .intro-content { gap: 18px; }
-      .intro-title { font-size: clamp(38px, 10vw, 44px); }
-      .intro-copy { font-size: 20px; }
-      .moon { width: clamp(190px, 56vw, 220px); }
-      .story { padding: 78px 0; }
-      .story .moon { width: 200px; margin-bottom: 24px; }
-      .story-copy { min-height: 235px; }
-      .story-line { font-size: 22px; line-height: 1.9; }
-      .story-line.emphasis { font-size: 42px; }
-      .chapter { padding: 88px 0; }
-      .chapter-intro { margin-bottom: 34px; }
-      .chapter-title { font-size: 32px; }
-      .chapter-lead { font-size: 17px; }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
-      .gallery-item:nth-child(2), .gallery-item:nth-child(4), .gallery-item:nth-child(2):hover, .gallery-item:nth-child(4):hover { transform: none; }
-      .gallery-caption { padding-top: 7px; font-size: 15px; }
-      .gallery-detail { font-size: 14px; }
-      .letter { padding: 36px 25px; }
-      .letter h3 { font-size: 23px; }
-      .letter-body { margin-top: 22px; font-size: 17px; }
-      .ending { padding: 82px 0; }
-      .ending .moon { width: 190px; margin-bottom: 34px; }
-      .ending-copy { font-size: 20px; line-height: 1.95; }
-      .ending-copy strong { font-size: 38px; }
+    html { min-width: 320px; background: var(--navy); }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(244, 216, 121, .35) 0 2px, transparent 3px),
+        radial-gradient(circle at 91% 24%, rgba(255, 255, 255, .36) 0 2px, transparent 3px),
+        linear-gradient(150deg, #123f64 0%, #2d78a8 52%, #abd9dc 100%);
+      font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+      overflow-x: hidden;
     }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: 0;
+      content: "";
+      width: 38vmax;
+      height: 38vmax;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: .18;
+    }
+
+    body::before { top: -20vmax; right: -16vmax; background: var(--yellow); }
+    body::after { bottom: -24vmax; left: -20vmax; background: #fff; }
+    button { font: inherit; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 900px);
+      margin: 0 auto;
+      padding: 18px 14px 38px;
+    }
+
+    .shell {
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.62);
+      border-radius: 28px;
+      background: rgba(255, 253, 248, .92);
+      box-shadow: 0 28px 85px rgba(10, 51, 80, .25);
+      backdrop-filter: blur(10px);
+    }
+
+    .letter-card {
+      position: relative;
+      width: calc(100% - 44px);
+      margin: 22px auto 0;
+      padding: clamp(24px, 5vw, 48px) clamp(20px, 6vw, 66px) 34px;
+      border: 1px solid rgba(23, 73, 111, .12);
+      border-radius: 5px;
+      background:
+        linear-gradient(rgba(255,253,248,.92), rgba(255,253,248,.92)),
+        repeating-linear-gradient(0deg, transparent 0 30px, rgba(45,120,168,.07) 31px);
+      box-shadow: 0 12px 30px rgba(28, 74, 100, .12);
+    }
+
+    .letter-card::before,
+    .letter-card::after {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      content: "";
+      border-color: var(--yellow);
+      border-style: solid;
+      opacity: .8;
+    }
+
+    .letter-card::before { top: 16px; left: 16px; border-width: 2px 0 0 2px; }
+    .letter-card::after { right: 16px; bottom: 16px; border-width: 0 2px 2px 0; }
+
+    .letter-opening {
+      margin: 0 0 22px;
+      color: var(--navy);
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .letter-body p {
+      margin: 0 0 20px;
+      color: #355970;
+      font-size: clamp(1rem, 1.9vw, 1.1rem);
+      line-height: 2.05;
+      text-align: left;
+      text-indent: 2em;
+    }
+
+    .letter-body p.no-indent { text-indent: 0; }
+
+    .letter-closing {
+      margin-top: 30px;
+      color: var(--navy);
+      font-size: 1.04rem;
+      line-height: 1.9;
+      text-align: right;
+    }
+
+    .letter-closing .signature { display: inline-block; margin-top: 4px; color: var(--navy); font-size: 1.12rem; }
+
+    .transition { padding: 38px 22px 19px; text-align: center; }
+
+    .transition-kicker {
+      margin: 0 0 10px;
+      color: #a47a1e;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: .8rem;
+      letter-spacing: .14em;
+    }
+
+    .transition h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.65rem, 4vw, 2.45rem);
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+
+    .transition p { margin: 12px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+
+    .draw-section { padding: 0 22px 35px; text-align: center; }
+
+    .draw-hint {
+      margin: 0 0 22px;
+      color: #5f7988;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: .94rem;
+    }
+
+    .draw-hint span { color: var(--navy); font-weight: 700; }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(9px, 3.2vw, 25px);
+      min-height: 248px;
+      perspective: 1200px;
+    }
+
+    .draw-card {
+      position: relative;
+      width: min(27vw, 180px);
+      min-width: 100px;
+      height: 232px;
+      padding: 0;
+      border: 0;
+      border-radius: 20px;
+      background: transparent;
+      cursor: not-allowed;
+      perspective: 1000px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .draw-card.ready { cursor: pointer; }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform .82s cubic-bezier(.2,.7,.2,1), filter .35s ease, opacity .35s ease;
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 19px;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      box-shadow: 0 13px 26px rgba(21, 70, 104, .17);
+    }
+
+    .card-front {
+      overflow: hidden;
+      color: var(--pale-yellow);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(244,216,121,.27) 0 2px, transparent 3px),
+        radial-gradient(circle at 78% 73%, rgba(255,255,255,.15) 0 1px, transparent 2px),
+        linear-gradient(150deg, #17496f, #2d78a8);
+    }
+
+    .card-front::before,
+    .card-front::after {
+      position: absolute;
+      border: 1px solid rgba(244,216,121,.34);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .card-front::before { width: 150px; height: 150px; top: -62px; right: -62px; }
+    .card-front::after { width: 112px; height: 112px; bottom: -58px; left: -50px; }
+
+    .front-star { color: var(--yellow); font-size: 2.75rem; line-height: 1; }
+    .front-text { margin-top: 17px; font-size: 1.04rem; letter-spacing: .13em; }
+    .front-small { margin-top: 11px; color: rgba(255,247,223,.74); font-family: ui-sans-serif, system-ui, sans-serif; font-size: .73rem; letter-spacing: .08em; }
+
+    .card-back {
+      color: var(--navy);
+      background: linear-gradient(145deg, #fff9e4, var(--yellow));
+      transform: rotateY(180deg);
+      text-align: center;
+    }
+
+    .card-back .mini-label {
+      margin-bottom: 10px;
+      color: #896d27;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: .72rem;
+      letter-spacing: .1em;
+    }
+
+    .card-back h3 { margin: 0; font-size: 1.22rem; font-weight: 600; line-height: 1.45; }
+    .card-back p { margin: 12px 0 0; color: #526c79; font-size: .86rem; line-height: 1.7; }
+    .card-back .seal { margin-top: 15px; color: #b27a17; font-size: 1.2rem; }
+
+    .draw-card.revealed .card-inner { transform: rotateY(180deg); }
+    .draw-card.dimmed .card-inner { opacity: .36; filter: saturate(.55); transform: scale(.96); }
+
+    .draw-card.ready:hover .card-inner,
+    .draw-card.ready:focus-visible .card-inner { transform: translateY(-8px) rotateZ(-1deg); }
+
+    .draw-card.ready:active .card-inner { transform: translateY(-3px) scale(.98); }
+
+    .draw-card.revealed:hover .card-inner,
+    .draw-card.revealed:focus-visible .card-inner { transform: rotateY(180deg) translateY(-5px); }
+
+    .primary-button {
+      margin-top: 26px;
+      padding: 13px 28px;
+      border: 0;
+      border-radius: 999px;
+      color: #234b66;
+      background: var(--yellow);
+      box-shadow: 0 9px 19px rgba(160, 115, 18, .2);
+      cursor: pointer;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: .98rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+
+    .primary-button:hover,
+    .primary-button:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(160,115,18,.27); }
+    .primary-button:disabled { cursor: default; opacity: .55; transform: none; box-shadow: none; }
+
+    .status {
+      min-height: 25px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: .9rem;
+    }
+
+    .result {
+      display: none;
+      width: min(100%, 640px);
+      margin: 0 auto 10px;
+      padding: 25px 22px 22px;
+      border: 1px solid rgba(45,120,168,.18);
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(220,239,243,.72), rgba(255,247,223,.9));
+      animation: rise .65s cubic-bezier(.16,.8,.22,1) both;
+    }
+
+    .result.show { display: block; }
+    .result-label { color: #8c6c22; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .76rem; letter-spacing: .14em; }
+    .result h2 { margin: 9px 0 10px; color: var(--navy); font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 600; }
+    .result p { max-width: 490px; margin: 0 auto; color: #3c6278; font-size: 1.03rem; line-height: 1.9; }
+    .result .signature { margin-top: 13px; color: var(--navy); font-size: .94rem; }
+    .screenshot-tip { margin-top: 17px !important; color: #7b642e !important; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .88rem !important; }
+
+    .site-footer {
+      padding: 21px 24px 28px;
+      border-top: 1px solid var(--line);
+      color: #6a8192;
+      text-align: center;
+      font-size: .9rem;
+      line-height: 1.8;
+    }
+
+    .site-footer strong { color: var(--navy); font-weight: 600; }
+
+    .confetti {
+      position: fixed;
+      z-index: 10;
+      top: 38%;
+      width: 9px;
+      height: 15px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: fall 1.7s cubic-bezier(.15,.65,.4,1) forwards;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fall {
+      0% { opacity: 1; transform: translate3d(0, -20px, 0) rotate(0); }
+      100% { opacity: 0; transform: translate3d(var(--x), 75vh, 0) rotate(720deg); }
+    }
+
+    @keyframes shuffle {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      25% { transform: translateY(-12px) rotate(-4deg); }
+      50% { transform: translateY(8px) rotate(4deg); }
+      75% { transform: translateY(-6px) rotate(-2deg); }
+    }
+
+    body.shuffling .draw-card { animation: shuffle .95s ease-in-out both; }
+    body.shuffling .draw-card:nth-child(2) { animation-delay: .08s; }
+    body.shuffling .draw-card:nth-child(3) { animation-delay: .16s; }
+
+    @media (max-width: 560px) {
+      .page { padding: 8px 8px 24px; }
+      .shell { border-radius: 21px; }
+      .letter-card { width: calc(100% - 22px); padding: 27px 18px 26px; }
+      .letter-card::before, .letter-card::after { width: 35px; height: 35px; }
+      .letter-card::before { top: 11px; left: 11px; }
+      .letter-card::after { right: 11px; bottom: 11px; }
+      .letter-opening { font-size: 1.08rem; }
+      .letter-body p { font-size: .98rem; line-height: 1.95; }
+      .transition { padding: 31px 17px 16px; }
+      .draw-section { padding: 0 10px 29px; }
+      .cards { gap: 8px; min-height: 214px; }
+      .draw-card { height: 202px; border-radius: 16px; }
+      .card-face { padding: 11px 8px; border-radius: 16px; }
+      .front-star { font-size: 2.05rem; }
+      .front-text { margin-top: 11px; font-size: .83rem; letter-spacing: .07em; }
+      .front-small { font-size: .62rem; }
+      .card-back .mini-label { margin-bottom: 7px; font-size: .57rem; }
+      .card-back h3 { font-size: .92rem; }
+      .card-back p { margin-top: 7px; font-size: .7rem; line-height: 1.55; }
+      .card-back .seal { margin-top: 8px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="progress" id="progress"></div>
-  <button class="music" id="music" type="button" aria-label="开启或关闭背景音乐" title="音乐控制">♫</button>
-  <audio id="bgMusic" class="bg-music" src="music/moonlit-night.mp3" preload="auto" loop></audio>
+  <main class="page">
+    <section class="shell" aria-label="旭宝写给莹宝的信与周末偏爱抽签">
+      <article class="letter-card" aria-label="旭宝写给莹宝的信">
+        <p class="letter-opening">莹宝亲启：</p>
 
-  <main>
-    <section class="screen intro" id="home" aria-labelledby="intro-title">
-      <div class="intro-content">
-        <div class="floral-ribbon" aria-hidden="true">
-          <svg viewBox="0 0 180 32" role="presentation">
-            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2">
-              <path d="M25 28c1-8 1-15 0-22M25 20c-5-4-8-8-8-12 5 1 8 4 8 9M25 18c5-4 8-8 8-12-5 1-8 4-8 9M18 28c4-2 9-2 14 0"/>
-              <path d="M90 16h-8M90 16h8M90 12v8"/>
-              <path d="M154 28c-1-8-1-15 0-22M154 15c-7-5-12-3-14 2 5 3 9 3 14 0M154 15c7-5 12-3 14 2-5 3-9 3-14 0M154 21c-6-3-11-1-13 4 6 1 10 0 13-4M154 21c6-3 11-1 13 4-6 1-10 0-13-4"/>
-            </g>
-          </svg>
+        <div class="letter-body">
+          <p class="no-indent">又逢周五，冬意渐浓，念你如常。</p>
+          <p>知你近日为社区事务奔忙，琐事繁多，想来颇费心神。心疼你的辛苦，也欣赏你认真做事的模样。只是替他人排忧解难之余，也要记得照顾自己。于我而言，你健康快乐，便是最要紧的事。</p>
+          <p>周末将至，想来你已盼了许久。且睡个懒觉，吃些喜欢的，看看剧，出门走走。难得清闲两日，便随心一些。</p>
+          <p>天冷了，记得添衣，三餐莫误。若有烦心事，便说给我听。虽隔着江海，不能在你身旁替你分忧，却愿听你讲每日的琐碎，也分享你的欢喜。</p>
+          <p>江海万里，心中有你，便不觉遥远。</p>
+          <p>愿你眉间少些烦忧，眼里多些欢喜。</p>
         </div>
-        <button class="moon-button" id="moonButton" type="button" aria-label="月亮，长按查看一句话"><span class="moon" aria-hidden="true"></span></button>
-        <h1 class="intro-title" id="intro-title">今晚的月亮，<br><span>想送给你。</span></h1>
-        <p class="intro-copy">中秋安康，莹宝。</p>
-        <button class="gold-button" id="startButton" type="button">收下今晚的月亮</button>
-        <p class="intro-note" id="introNote">♫ 建议戴上耳机 · 慢慢看</p>
-      </div>
-      <div class="scroll-cue" aria-hidden="true">向下看</div>
-    </section>
 
-    <section class="screen story" id="tonight" aria-labelledby="story-title">
-      <div class="container">
-        <div class="moon reveal" aria-hidden="true"></div>
-        <div class="story-copy" id="storyCopy" aria-live="polite">
-          <p class="story-line active" id="story-title">小时候觉得，<br>中秋就是团圆和放假。</p>
-          <p class="story-line">后来觉得，<br>中秋不过是日历上一个固定的日期。</p>
-          <p class="story-line">可今年好像有一点不一样。</p>
-          <p class="story-line">因为今年看见月亮的时候，<br>我突然有了一个特别想分享的人。</p>
-          <p class="story-line emphasis">是你。</p>
-          <p class="story-line">所以我想，<br>与其给你发一句“中秋快乐”，<br>不如认真做一点东西给你。</p>
-          <p class="story-line">就当今晚，<br>我把月亮借过来用一下。</p>
+        <div class="letter-closing">
+          纸短情长，惟愿珍重。<br />
+          <span class="signature">爱你的旭宝</span>
         </div>
-        <div class="story-actions"><button class="next-line" id="storyNext" type="button">继续</button></div>
-      </div>
-    </section>
+      </article>
 
-    <section class="chapter gallery" id="gallery" aria-labelledby="gallery-title">
-      <div class="container">
-        <header class="chapter-intro reveal"><h2 class="chapter-title" id="gallery-title">我们的照片</h2><p class="chapter-lead">四张照片，留下一点属于我们的中秋记忆。</p></header>
-        <div class="gallery-grid">
-          <button class="gallery-item reveal" type="button" aria-expanded="false" data-detail="和你一起看过海，风会替我把这一天记很久。"><span class="gallery-frame"><img class="gallery-photo" src="photos/01-sea-couple.jpg" alt="旭宝和莹宝在海边牵手合照" loading="lazy" decoding="async"></span><span class="gallery-caption">我们一起看过的海。</span><span class="gallery-detail"></span></button>
-          <button class="gallery-item reveal" type="button" aria-expanded="false" data-detail="镜子里有两个人的时候，普通的一天也会变得很好看。"><span class="gallery-frame"><img class="gallery-photo" src="photos/02-mirror.jpg" alt="旭宝和莹宝的镜子合照" loading="lazy" decoding="async"></span><span class="gallery-caption">一起照过的镜子。</span><span class="gallery-detail"></span></button>
-          <button class="gallery-item reveal" type="button" aria-expanded="false" data-detail="花海里的人是你，所以这一张比花更好看。"><span class="gallery-frame"><img class="gallery-photo" src="photos/04-flower-wall.jpg" alt="莹宝站在彩色花墙前" loading="lazy" decoding="async"></span><span class="gallery-caption">花海里的莹宝。</span><span class="gallery-detail"></span></button>
-          <button class="gallery-item reveal" type="button" aria-expanded="false" data-detail="你喜欢花，我就想把这份明亮也留给你。"><span class="gallery-frame"><img class="gallery-photo" src="photos/05-flower-basket.jpg" alt="莹宝抱着花篮微笑" loading="lazy" decoding="async"></span><span class="gallery-caption">你和花一样好看。</span><span class="gallery-detail"></span></button>
+      <section class="transition" aria-labelledby="draw-title">
+        <p class="transition-kicker">接下来，进入幸运抽抽抽活动</p>
+        <h2 id="draw-title">莹宝专属·幸运抽抽抽</h2>
+        <p>三张小签，抽中哪张，旭宝就给你安排哪张。</p>
+      </section>
+
+      <section class="draw-section" aria-label="偏爱抽签区">
+        <p class="draw-hint">点击开始，等小签动起来，再亲手选一张。<span>今天的好运，交给你决定。</span></p>
+
+        <div class="cards" role="group" aria-label="三张待抽取的小签">
+          <button class="draw-card" type="button" aria-label="第一张小签" disabled>
+            <span class="card-inner">
+              <span class="card-face card-front">
+                <span class="front-star" aria-hidden="true">✦</span>
+                <span class="front-text">偏爱小签</span>
+                <span class="front-small">请先开始抽抽抽</span>
+              </span>
+              <span class="card-face card-back">
+                <span class="mini-label"></span>
+                <h3></h3>
+                <p></p>
+                <span class="seal" aria-hidden="true">♡</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="draw-card" type="button" aria-label="第二张小签" disabled>
+            <span class="card-inner">
+              <span class="card-face card-front">
+                <span class="front-star" aria-hidden="true">✦</span>
+                <span class="front-text">偏爱小签</span>
+                <span class="front-small">请先开始抽抽抽</span>
+              </span>
+              <span class="card-face card-back">
+                <span class="mini-label"></span>
+                <h3></h3>
+                <p></p>
+                <span class="seal" aria-hidden="true">♡</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="draw-card" type="button" aria-label="第三张小签" disabled>
+            <span class="card-inner">
+              <span class="card-face card-front">
+                <span class="front-star" aria-hidden="true">✦</span>
+                <span class="front-text">偏爱小签</span>
+                <span class="front-small">请先开始抽抽抽</span>
+              </span>
+              <span class="card-face card-back">
+                <span class="mini-label"></span>
+                <h3></h3>
+                <p></p>
+                <span class="seal" aria-hidden="true">♡</span>
+              </span>
+            </span>
+          </button>
         </div>
-      </div>
-    </section>
 
-    <section class="chapter letter-stage" id="letter" aria-labelledby="letter-title">
-      <div class="container letter-wrap">
-        <header class="chapter-intro reveal"><h2 class="chapter-title" id="letter-title">写给莹宝</h2></header>
-        <article class="letter reveal">
-          <h3>亲爱的莹宝：</h3>
-          <div class="letter-body">
-            <p>中秋快乐，莹宝。</p>
-            <p>最近你经常加班，真的辛苦了。忙的时候也要记得好好吃饭、早点休息，别总把自己放在最后。</p>
-            <p><strong>今天下班开车慢一点，平平安安到家比什么都重要。</strong></p>
-            <p>今晚月圆，希望你的生活也多一点圆满和顺遂。</p>
-            <p>希望你每天都被温柔对待，也希望以后的很多个中秋，我们还能一起看月亮、吃月饼、过节。</p>
-            <p>中秋安康。</p>
-          </div>
+        <button id="startButton" class="primary-button" type="button">开始幸运抽抽抽</button>
+        <p id="status" class="status" role="status" aria-live="polite">准备好了吗？今天的好运，等你来抽。</p>
+
+        <div id="result" class="result" aria-live="polite">
+          <div class="result-label">恭喜莹宝抽中</div>
+          <h2 id="resultTitle"></h2>
+          <p id="resultCopy"></p>
           <div class="signature">—— 旭宝</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="screen ending" id="ending" aria-labelledby="ending-title">
-      <div class="stars night-stars" aria-hidden="true"></div>
-      <div class="container">
-        <div class="moon reveal" aria-hidden="true"></div>
-        <div class="ending-copy" id="endingCopy">
-          <span class="ending-step" id="ending-title">人们总说，<br>月亮代表团圆。</span>
-          <span class="ending-step">可我现在觉得，<br>月亮还有另外一个意思。</span>
-          <span class="ending-step">当我们不在同一个地方的时候，<br>至少抬头看到的是同一个月亮。</span>
-          <span class="ending-step"><strong>中秋安康，莹宝。</strong></span>
-          <span class="ending-step">愿你平安，愿你顺遂，<br>愿今晚月圆，也愿你的生活常圆满。</span>
-          <span class="ending-step"><em>—— 旭宝</em></span>
+          <p class="screenshot-tip">把结果截图发给旭宝，想吃什么也一并告诉我，剩下的交给我。</p>
         </div>
-      </div>
+      </section>
+
+      <footer class="site-footer">
+        <strong>周末快乐，甚是想你。</strong>
+      </footer>
     </section>
   </main>
 
-  <div class="toast" id="toast" role="status"></div>
-
   <script>
-    const $ = (selector, root = document) => root.querySelector(selector);
-    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-    const toast = (message) => {
-      const el = $('#toast');
-      el.textContent = message;
-      el.classList.add('show');
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
-    };
-
-    const bgMusic = $('#bgMusic');
-    const musicButton = $('#music');
-    let audioOn = false;
-    let audioFadeFrame = 0;
-    bgMusic.volume = 0;
-
-    function fadeVolume(target, duration, done) {
-      cancelAnimationFrame(audioFadeFrame);
-      const start = bgMusic.volume;
-      const started = performance.now();
-      const step = (now) => {
-        const progress = Math.min(1, (now - started) / duration);
-        bgMusic.volume = start + (target - start) * progress;
-        if (progress < 1) audioFadeFrame = requestAnimationFrame(step);
-        else if (done) done();
-      };
-      audioFadeFrame = requestAnimationFrame(step);
-    }
-
-    async function startAudio() {
-      if (audioOn) return;
-      try {
-        await bgMusic.play();
-        audioOn = true;
-        musicButton.classList.add('on');
-        fadeVolume(.18, 2500);
-      } catch (error) { toast('点击右上角音乐按钮即可播放'); }
-    }
-
-    function stopAudio() {
-      if (!audioOn) return;
-      audioOn = false;
-      musicButton.classList.remove('on');
-      fadeVolume(0, 1200, () => bgMusic.pause());
-    }
-
-    $('#startButton').addEventListener('click', () => {
-      $('#introNote').textContent = '音乐已开启 · 慢慢看';
-      startAudio();
-      setTimeout(() => $('#tonight').scrollIntoView({ behavior: 'smooth' }), 900);
-    });
-    musicButton.addEventListener('click', () => audioOn ? stopAudio() : startAudio());
-
-    const storyLines = $$('.story-line');
-    $('#storyNext').addEventListener('click', () => {
-      const current = storyLines.findIndex(line => line.classList.contains('active'));
-      if (current < storyLines.length - 1) {
-        storyLines[current].classList.remove('active');
-        storyLines[current + 1].classList.add('active');
-      } else { $('#gallery').scrollIntoView({ behavior: 'smooth' }); }
-    });
-
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
-    }, { threshold: .16 });
-    $$('.reveal').forEach(element => revealObserver.observe(element));
-
-    const endingCopy = $('#endingCopy');
-    const endingObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        endingCopy.classList.add('play');
-        endingObserver.disconnect();
+    const prizes = [
+      {
+        label: "第一签 · 甜饮自由",
+        title: "奶茶自由点",
+        copy: "今日想喝什么，由你决定。你负责挑，旭宝负责买单。愿这一杯甜，替你解解乏。"
+      },
+      {
+        label: "第二签 · 晚饭自由",
+        title: "晚饭自由点",
+        copy: "今日不必为“吃什么”费心。想吃什么，尽管点；这一顿，莹宝说了算。"
+      },
+      {
+        label: "第三签 · 甜点自由",
+        title: "甜点自由点",
+        copy: "辛苦了一周，总要留一点甜。选一份你喜欢的甜点，让今天有个甜甜的收尾。"
       }
-    }, { threshold: .34 });
-    endingObserver.observe($('#ending'));
+    ];
 
-    $$('.gallery-item').forEach(item => item.addEventListener('click', () => {
-      const open = item.classList.toggle('is-open');
-      item.setAttribute('aria-expanded', String(open));
-      $('.gallery-detail', item).textContent = open ? item.dataset.detail : '';
-    }));
+    const cards = Array.from(document.querySelectorAll('.draw-card'));
+    const startButton = document.getElementById('startButton');
+    const status = document.getElementById('status');
+    const result = document.getElementById('result');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultCopy = document.getElementById('resultCopy');
+    let ready = false;
+    let drawn = false;
 
-    let pressTimer;
-    const moonButton = $('#moonButton');
-    moonButton.addEventListener('pointerdown', () => {
-      pressTimer = setTimeout(() => toast('月亮不能真的摘下来。\n但我可以陪你看。'), 2000);
+    function shuffle(list) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function celebrate() {
+      const colors = ['#f4d879', '#2d78a8', '#fffdf8', '#7fb8c9'];
+      for (let i = 0; i < 34; i += 1) {
+        const bit = document.createElement('span');
+        bit.className = 'confetti';
+        bit.style.left = `${35 + Math.random() * 30}vw`;
+        bit.style.background = colors[i % colors.length];
+        bit.style.setProperty('--x', `${(Math.random() - .5) * 60}vw`);
+        bit.style.animationDelay = `${Math.random() * .25}s`;
+        document.body.appendChild(bit);
+        setTimeout(() => bit.remove(), 2100);
+      }
+    }
+
+    startButton.addEventListener('click', () => {
+      if (ready || drawn) return;
+      startButton.disabled = true;
+      status.textContent = '好运正在洗牌……请稍等一下。';
+      document.body.classList.add('shuffling');
+
+      setTimeout(() => {
+        const order = shuffle(prizes);
+        cards.forEach((card, index) => {
+          const prize = order[index];
+          card.dataset.prize = JSON.stringify(prize);
+          card.querySelector('.front-small').textContent = `第${index + 1}张 · 点开看看`;
+          card.disabled = false;
+          card.classList.add('ready');
+          card.querySelector('.card-back .mini-label').textContent = prize.label;
+          card.querySelector('.card-back h3').textContent = prize.title;
+          card.querySelector('.card-back p').textContent = prize.copy;
+        });
+        document.body.classList.remove('shuffling');
+        ready = true;
+        status.textContent = '请亲手选一张，看看今天是哪一份偏爱。';
+      }, 1050);
     });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(type => moonButton.addEventListener(type, () => clearTimeout(pressTimer)));
 
-    try {
-      if (!sessionStorage.getItem('moon_midautumn_slow_message')) {
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        if (!ready || drawn) return;
+        drawn = true;
+        ready = false;
+        cards.forEach((other) => {
+          other.disabled = true;
+          if (other !== card) other.classList.add('dimmed');
+        });
+        card.classList.add('revealed');
+        const prize = JSON.parse(card.dataset.prize);
+        status.textContent = '抽中啦，这份偏爱请收下。';
+        resultTitle.textContent = prize.title;
+        resultCopy.textContent = prize.copy;
         setTimeout(() => {
-          toast('还没看完吗？\n没关系，慢慢看。');
-          sessionStorage.setItem('moon_midautumn_slow_message', 'shown');
-        }, 300000);
-      }
-    } catch (error) { /* sessionStorage may be unavailable in private browsing */ }
-
-    addEventListener('scroll', () => {
-      const height = document.documentElement.scrollHeight - innerHeight;
-      $('#progress').style.width = `${height > 0 ? Math.min(100, scrollY / height * 100) : 0}%`;
-    }, { passive: true });
+          result.classList.add('show');
+          result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          celebrate();
+        }, 620);
+      });
+    });
   </script>
 </body>
 </html>
