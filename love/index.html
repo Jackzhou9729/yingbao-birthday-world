@@ -80,7 +80,7 @@ h1,h2,p{margin:0}
 .bars i b{display:block;height:100%;width:100%;background:#fff6df;transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
 .bars i.done b{transform:scaleX(1)}
 .track{position:absolute;inset:0;transition:transform .36s cubic-bezier(.2,.72,.24,1)}
-.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;left:0;right:0;top:0;height:100%;display:flex;align-items:center;justify-content:center}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
 .shade{position:absolute;inset:0;z-index:3;pointer-events:none;
   background:linear-gradient(180deg,#05061199 0%,#05061100 13%,#05061100 62%,#0506119e 84%,#050612e6 100%)}
@@ -298,16 +298,27 @@ h1,h2,p{margin:0}
   /* ---------- 相册 ---------- */
   var track=$("track"), bars=$("bars"), cntEl=$("cnt"), likeBtn=$("likeBtn"), likeCount=$("likeCount"),
       heart=$("heart"), pauseIcon=$("pauseIcon"), idx=0, playing=true, liked=false, rafId=null, startAt=0, prog=0;
+  var slideImgs=[];
 
   function build(){
     for(var i=0;i<N;i++){
       var s=document.createElement("div"); s.className="slide"; s.style.top=(i*100)+"%";
-      var img=document.createElement("img"); img.src=photos[i]; img.alt="照片 "+(i+1); img.draggable=false;
+      var img=document.createElement("img"); img.alt="照片 "+(i+1); img.draggable=false; img.dataset.src=photos[i];
       s.appendChild(img); track.appendChild(s);
+      slideImgs.push(img);
       var b=document.createElement("i"); b.innerHTML="<b></b>"; bars.appendChild(b);
     }
     var g=$("gridBox");
-    for(var j=0;j<N;j++){ var t=document.createElement("button"); var m=document.createElement("img"); m.src=photos[j]; t.appendChild(m); (function(jj){ t.addEventListener("click",function(){ goTo(jj); $("grid").classList.add("hidden"); }); })(j); g.appendChild(t); }
+    for(var j=0;j<N;j++){ var t=document.createElement("button"); var m=document.createElement("img"); m.src=photos[j]; m.loading="lazy"; t.appendChild(m); (function(jj){ t.addEventListener("click",function(){ goTo(jj); $("grid").classList.add("hidden"); }); })(j); g.appendChild(t); }
+  }
+
+  // 滑动窗口预加载：只解码当前及前后几张，保证流畅不卡顿
+  function ensureLoaded(i){
+    for(var k=i-3;k<=i+3;k++){
+      if(k<0||k>=N) continue;
+      var img=slideImgs[k];
+      if(img && !img.src){ img.src=img.dataset.src; }
+    }
   }
 
   function goTo(i){
@@ -315,6 +326,7 @@ h1,h2,p{margin:0}
     track.style.transform="translateY(-"+idx*100+"%)";
     var bs=bars.children; for(var k=0;k<N;k++){ bs[k].className = k<idx ? "done" : ""; if(k===idx){ bs[k].querySelector("b").style.transform="scaleX(0)"; } }
     cntEl.textContent="第 "+(idx+1)+" / "+N+" 张";
+    ensureLoaded(idx);
   }
 
   function tick(now){
