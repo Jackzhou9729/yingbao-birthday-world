@@ -107,13 +107,6 @@ h1,h2,p{margin:0}
 .music-btn.on{animation:spin 4s linear infinite;border-color:#ffdda688}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.grid{position:absolute;top:0;left:0;width:100%;height:100%;z-index:12;background:#0a0c1aee;padding:28px 14px 28px;display:flex;flex-direction:column}
-.grid h2{font:500 20px/1.4 var(--serif);color:#fff4dc;margin-bottom:12px}
-.grid .g{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;align-content:start}
-.grid .g button{aspect-ratio:1;overflow:hidden;border-radius:4px;padding:0}
-.grid .g img{width:100%;height:100%;object-fit:cover;display:block}
-.grid .close{position:absolute;top:24px;right:14px;width:38px;height:38px;border-radius:50%;background:#ffffff1c;color:#fff;font-size:20px}
-
 .end{background:radial-gradient(ellipse at 50% 82%,#1b2a6c 0%,#05060e 72%)}
 .fw{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .end-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -168,9 +161,6 @@ h1,h2,p{margin:0}
         <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
         <span id="likeCount">赞</span>
       </button>
-      <button id="gridBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      </button>
       <button id="replayBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       </button>
@@ -186,12 +176,6 @@ h1,h2,p{margin:0}
     <div class="heart" id="heart"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></div>
     <div class="pause" id="pauseIcon"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></div>
     <button class="music-btn" id="musicBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
-
-    <div class="grid hidden" id="grid">
-      <button class="close" id="gridClose">关闭</button>
-      <h2>想看哪张？</h2>
-      <div class="g" id="gridBox"></div>
-    </div>
   </section>
 
   <section class="screen end hidden" id="end">
@@ -288,20 +272,6 @@ h1,h2,p{margin:0}
     for(var i=0;i<N;i++){ var b=document.createElement("i"); b.innerHTML="<b></b>"; bars.appendChild(b); }
   }
 
-  function openGrid(){
-    var g=$("gridBox");
-    if(g.children.length===0){
-      for(var j=0;j<N;j++){
-        var t=document.createElement("button");
-        var m=document.createElement("img"); m.src=photos[j]; m.loading="lazy"; m.decoding="async";
-        t.appendChild(m);
-        (function(jj){ t.addEventListener("click",function(){ goTo(jj); $("grid").classList.add("hidden"); }); })(j);
-        g.appendChild(t);
-      }
-    }
-    $("grid").classList.remove("hidden");
-  }
-
   function setPhoto(i){
     idx=Math.max(0,Math.min(N-1,i));
     var show = curLayer===0 ? frameB : frameA;
@@ -383,8 +353,6 @@ h1,h2,p{margin:0}
   }
   likeBtn.addEventListener("click", doLike);
   $("replayBtn").addEventListener("click", function(){ goTo(0); playing=true; startAt=performance.now(); prog=0; cancelAnimationFrame(rafId); rafId=requestAnimationFrame(tick); });
-  $("gridBtn").addEventListener("click", openGrid);
-  $("gridClose").addEventListener("click", function(){ $("grid").classList.add("hidden"); });
 
   var fwId=null;
   function startFireworks(){
