@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <meta name="theme-color" content="#0b1230" />
 <meta name="robots" content="noindex,nofollow,noarchive" />
 <title>今晚，一起看场小电影</title>
@@ -18,96 +21,88 @@
 html,body{margin:0;height:100%;height:100dvh;overflow:hidden}
 body{
   font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  color:var(--paper); background:#0b1230;
-  min-width:280px;
+  color:var(--paper); background:#0b1230; min-width:280px;
 }
 button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;touch-action:manipulation}
 button:active{opacity:.8}
 h1,h2,p{margin:0}
 .hidden{display:none!important}
 
-/* ---------- 星空与雪 ---------- */
-.world{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;
+.world{position:relative;width:100%;height:100%;overflow:hidden;
   background:linear-gradient(#0a1230 0%, #101a3c 55%, #1a1440 100%);}
-.sky{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sky{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .sky i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 3s infinite ease-in-out}
 @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
-.snow{position:absolute;top:-2%;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.snow{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .snow span{position:absolute;top:-20px;color:#fff;opacity:.55;font-size:13px;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.glow{position:absolute;left:50%;bottom:-30%;width:130vw;height:70vh;transform:translateX(-50%);
-  background:radial-gradient(ellipse at center,#1d2a63 0%,transparent 65%);opacity:.5;z-index:0}
 
-/* ---------- 全屏层 ---------- */
-.screen{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;
+.screen{position:absolute;top:0;left:0;width:100%;height:100%;z-index:5;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;padding:calc(var(--top) + 24px) 26px calc(var(--bottom) + 24px);}
 .appear{animation:appear .7s ease both}
 @keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-/* ---------- 锁屏 ---------- */
-.lock .brand{font:500 clamp(26px,7vw,40px)/1.35 var(--serif);color:#fff7ec;
-  text-shadow:0 3px 22px #0a0c29;letter-spacing:.02em;margin-bottom:26px}
-.lock .hint{font:400 clamp(15px,2.1vh,18px)/1.6 var(--serif);color:#ffdda6;opacity:.9;margin-bottom:26px}
+/* 锁屏 */
+.lock .brand{font:500 clamp(26px,7vw,40px)/1.35 var(--serif);color:#fff7ec;text-shadow:0 3px 22px #0a0c29;margin-bottom:26px}
+.lock .hint{font:400 clamp(15px,2.1vh,18px)/1.6 var(--serif);color:#ffdda6;margin-bottom:26px}
 .dots{display:flex;gap:13px;justify-content:center;margin-bottom:30px}
-.dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid #fff3dc;background:transparent;transition:.15s}
+.dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid #fff3dc;background:transparent}
 .dots i.f{background:#ffdda6;border-color:#ffdda6;box-shadow:0 0 12px #ffdda688}
 .keypad{display:grid;grid-template-columns:repeat(3,72px);gap:13px;justify-content:center}
 .keypad button{width:72px;height:72px;border-radius:50%;border:1px solid #ffffff2b;background:#161a3833;
   backdrop-filter:blur(12px);color:#fff6ea;font:400 27px/1 -apple-system,sans-serif;
-  display:flex;align-items:center;justify-content:center;transition:transform .06s,background .15s}
+  display:flex;align-items:center;justify-content:center}
 .keypad button:active{transform:scale(.92);background:#ffffff20}
 .keypad .fn{font-size:19px;color:#cbd2ff}
 .lock .msg{min-height:24px;margin-top:20px;font-size:14px;color:#ffb3ad;opacity:0;transition:.2s}
 .lock.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
 
-/* ---------- 开场 ---------- */
+/* 开场 */
 .opening .envelope{width:min(44vw,24vh,150px);margin-bottom:22px;filter:drop-shadow(0 8px 26px #0008);animation:float 4.5s infinite alternate ease-in-out}
 @keyframes float{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
 .opening h1{font:500 clamp(25px,7vw,38px)/1.4 var(--serif);color:#fff7ec;text-shadow:0 3px 18px #0a0c29;margin-bottom:.35em}
 .opening p{font:400 clamp(16px,2.2vh,20px)/1.8 var(--serif);color:#fff5ed;text-shadow:0 1px 8px #0b0e29}
 
-/* ---------- 通用按钮 ---------- */
 .btn{height:clamp(50px,6.8vh,62px);padding:0 34px;min-width:200px;margin-top:30px;
   font-weight:500;font-size:17px;color:var(--ink);border-radius:99px;
   background:linear-gradient(118deg,#fff5d6,#ffdcbc);box-shadow:inset 0 1px 1px #fff,0 6px 36px #f9b9852a}
 .btn.ghost{background:#ffffff1f;color:#fff3dc;border:1px solid #ffffff47;box-shadow:none}
 
-/* ---------- 相册（抖音式，单图 + 模糊衬底） ---------- */
-.reel{position:absolute;inset:0;z-index:5;background:#05060e;overflow:hidden}
-.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  will-change:transform,opacity;opacity:0;transition:opacity .7s ease}
+/* 相册 */
+.reel{position:absolute;top:0;left:0;width:100%;height:100%;z-index:5;background:#0a0a14;overflow:hidden}
+.frame{position:absolute;left:0;top:0;width:100%;height:100%;background-size:cover;background-position:center;
+  opacity:0;transition:opacity .8s ease}
 .frame.on{opacity:1}
-.warm{position:absolute;inset:0;z-index:4;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,214,160,.13) 0%,rgba(140,80,50,.05) 45%,rgba(70,40,25,.34) 100%),
-    radial-gradient(ellipse at 50% 28%,rgba(255,190,120,.15),transparent 62%)}
 @keyframes kenIn{from{transform:scale(1.015)}to{transform:scale(1.085)}}
 @keyframes kenOut{from{transform:scale(1.085)}to{transform:scale(1.015)}}
 @keyframes kenPan{from{transform:scale(1.04) translateY(1%)}to{transform:scale(1.09) translateY(-1%)}}
+.warm{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,214,160,.14) 0%,rgba(140,80,50,.05) 45%,rgba(70,40,25,.36) 100%)}
+.shade{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(30,16,8,.28) 0%,rgba(30,16,8,0) 20%,rgba(30,16,8,0) 72%,rgba(30,16,8,.44) 100%)}
 .bars{position:absolute;left:12px;right:12px;top:calc(var(--top) + 4px);display:flex;gap:4px;z-index:9;pointer-events:none}
 .bars i{flex:1;height:2.5px;border-radius:3px;background:#ffffff30;overflow:hidden}
 .bars i b{display:block;height:100%;width:100%;background:#fff6df;transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
 .bars i.done b{transform:scaleX(1)}
-.shade{position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,rgba(30,16,8,.28) 0%,rgba(30,16,8,0) 20%,rgba(30,16,8,0) 72%,rgba(30,16,8,.42) 100%)}
-.tap{position:absolute;inset:0;z-index:5}
+.tap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5}
 .rail{position:absolute;right:11px;bottom:clamp(100px,17vh,168px);z-index:8;display:flex;flex-direction:column;align-items:center;gap:18px}
 .rail button{width:47px;height:47px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:#0d102a73;backdrop-filter:blur(10px);border:1px solid #ffffff26;color:#fff6ea;font-size:13px;gap:1px}
+  background:#0d102a73;border:1px solid #ffffff26;color:#fff6ea;font-size:13px;gap:1px}
 .rail button svg{width:26px;height:26px}
-.rail .like svg{fill:#fff6ea;stroke:#fff6ea;stroke-width:1.3;transition:transform .25s cubic-bezier(.2,1.6,.4,1),fill .2s,stroke .2s}
+.rail .like svg{fill:#fff6ea;stroke:#fff6ea;stroke-width:1.3}
 .rail .like.on svg{fill:#ff4d6d;stroke:#ff4d6d;transform:scale(1.14)}
 .rail .like span{font-size:11px;line-height:1}
 .meta{position:absolute;left:16px;right:70px;bottom:clamp(86px,14.5vh,140px);z-index:8;text-align:left;pointer-events:none}
-.meta .t{font:600 17px/1.4 var(--serif);color:#fff6ea;text-shadow:0 2px 14px #000c;letter-spacing:.02em}
-.meta .c{font-size:12px;color:#fff6eacd;margin-top:5px;letter-spacing:.05em}
+.meta .t{font:600 17px/1.4 var(--serif);color:#fff6ea;text-shadow:0 2px 14px #000c}
+.meta .c{font-size:12px;color:#fff6eacd;margin-top:5px}
 .opening-title{position:absolute;left:0;right:0;top:30%;z-index:8;text-align:center;pointer-events:none;opacity:0}
 .opening-title.show{animation:titleFade 3.4s ease forwards}
-.opening-title .yr{font:700 clamp(34px,9.5vw,54px)/1.05 -apple-system,sans-serif;color:#fff;letter-spacing:.05em;text-shadow:0 4px 32px #000d}
-.opening-title .sub{font:400 clamp(15px,2.2vh,19px)/1.7 var(--serif);color:#ffdda6;margin-top:10px;letter-spacing:.3em;text-shadow:0 2px 14px #000d}
+.opening-title .yr{font:700 clamp(34px,9.5vw,54px)/1.05 -apple-system,sans-serif;color:#fff;text-shadow:0 4px 32px #000d}
+.opening-title .sub{font:400 clamp(15px,2.2vh,19px)/1.7 var(--serif);color:#ffdda6;margin-top:10px;letter-spacing:.3em}
 @keyframes titleFade{0%{opacity:0;transform:translateY(16px)}14%{opacity:1;transform:none}74%{opacity:1}100%{opacity:0}}
 .heart{position:absolute;left:50%;top:42%;z-index:11;font-size:88px;line-height:1;color:#ff5a7a;
-  text-shadow:0 6px 30px #ff2f5a66;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;filter:drop-shadow(0 2px 10px #0006)}
+  transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;text-shadow:0 6px 30px #ff2f5a66}
 .heart.pop{animation:heart .85s cubic-bezier(.16,.84,.44,1) forwards}
 @keyframes heart{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}
   18%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(0)}
@@ -118,31 +113,29 @@ h1,h2,p{margin:0}
 .pause.on{opacity:1}
 .pause svg{width:30px;height:30px;fill:#fff6df}
 .music-btn{position:absolute;right:12px;bottom:calc(var(--bottom) + 10px);z-index:9;width:42px;height:42px;border-radius:50%;
-  background:#0d102a73;backdrop-filter:blur(10px);border:1px solid #ffffff26;color:#fff6ea;display:flex;align-items:center;justify-content:center}
+  background:#0d102a73;border:1px solid #ffffff26;color:#fff6ea;display:flex;align-items:center;justify-content:center}
 .music-btn svg{width:20px;height:20px}
 .music-btn.on{animation:spin 4s linear infinite;border-color:#ffdda688}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* 网格 */
-.grid{position:absolute;inset:0;z-index:12;background:#0a0c1aee;padding:calc(var(--top) + 12px) 14px calc(var(--bottom) + 12px);display:flex;flex-direction:column}
+.grid{position:absolute;top:0;left:0;width:100%;height:100%;z-index:12;background:#0a0c1aee;padding:calc(var(--top) + 12px) 14px calc(var(--bottom) + 12px);display:flex;flex-direction:column}
 .grid h2{font:500 20px/1.4 var(--serif);color:#fff4dc;margin-bottom:12px}
 .grid .g{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;align-content:start}
 .grid .g button{aspect-ratio:1;overflow:hidden;border-radius:4px;padding:0}
 .grid .g img{width:100%;height:100%;object-fit:cover;display:block}
 .grid .close{position:absolute;top:calc(var(--top) + 8px);right:14px;width:38px;height:38px;border-radius:50%;background:#ffffff1c;color:#fff;font-size:20px}
 
-/* ---------- 烟花落款 ---------- */
+/* 烟花落款 */
 .end{background:radial-gradient(ellipse at 50% 82%,#1b2a6c 0%,#05060e 72%)}
-.fw{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.fw{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .end-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
 .end .or{font-size:12px;letter-spacing:.5em;color:#ffd88a;margin-bottom:14px}
 .end .greet{font:600 clamp(30px,8vw,44px)/1.35 var(--serif);color:#fff6ea;letter-spacing:.04em;text-shadow:0 3px 24px #000d}
-.end p{font:400 clamp(14px,2.1vh,17px)/1.9 var(--serif);color:#f0e4cbdd;text-shadow:0 2px 12px #000d}
 .end .btns{display:flex;gap:12px;margin-top:28px}
 .end .btn{margin-top:0;min-width:150px;padding:0 26px}
 
-/* ---------- 信 ---------- */
-.letter{background:#0b1026ee;backdrop-filter:blur(8px);padding:calc(var(--top) + 16px) 16px calc(var(--bottom) + 16px);justify-content:flex-start;overflow:hidden}
+/* 信 */
+.letter{background:#0b1026ee;padding:calc(var(--top) + 16px) 16px calc(var(--bottom) + 16px);justify-content:flex-start;overflow:hidden}
 .sheet{width:min(94vw,560px);max-height:86vh;text-align:left;color:#4d3535;border-radius:20px;overflow:auto;overscroll-behavior:contain;
   background:radial-gradient(ellipse at top left,#fffdf3 15%,#fff2dc 95%);padding:30px 25px 26px;position:relative;box-shadow:0 22px 60px #000a}
 .sheet p{font-family:"Kaiti SC",STKaiti,KaiTi,var(--serif);font-size:clamp(16.5px,2.2vh,19px);line-height:1.9;text-wrap:pretty;margin-bottom:13px}
@@ -156,9 +149,7 @@ h1,h2,p{margin:0}
 <div class="world" id="world">
   <div class="sky" id="sky"></div>
   <div class="snow" id="snowLayer"></div>
-  <div class="glow"></div>
 
-  <!-- 锁屏 -->
   <section class="screen lock appear" id="lock">
     <div class="brand">今晚，一起看场小电影</div>
     <div class="hint">莹宝，输入我们之间的密码</div>
@@ -167,7 +158,6 @@ h1,h2,p{margin:0}
     <div class="msg" id="lockMsg"></div>
   </section>
 
-  <!-- 开场 -->
   <section class="screen opening hidden" id="opening">
     <svg class="envelope" viewBox="0 0 100 80" fill="none">
       <rect x="4" y="14" width="92" height="52" rx="8" fill="#fff6e4"/>
@@ -179,13 +169,12 @@ h1,h2,p{margin:0}
     <button class="btn" id="startBtn">一起看</button>
   </section>
 
-  <!-- 相册 -->
   <section class="reel hidden" id="reel">
-    <img class="frame on" id="frameA" alt="" />
-    <img class="frame" id="frameB" alt="" />
+    <div class="frame on" id="frameA"></div>
+    <div class="frame" id="frameB"></div>
     <div class="warm"></div>
-    <div class="bars" id="bars"></div>
     <div class="shade"></div>
+    <div class="bars" id="bars"></div>
     <div class="tap" id="tap"></div>
     <div class="rail">
       <button class="like" id="likeBtn">
@@ -211,7 +200,6 @@ h1,h2,p{margin:0}
     <div class="pause" id="pauseIcon"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></div>
     <button class="music-btn" id="musicBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
 
-    <!-- 网格 -->
     <div class="grid hidden" id="grid">
       <button class="close" id="gridClose">×</button>
       <h2>想看哪张？</h2>
@@ -219,7 +207,6 @@ h1,h2,p{margin:0}
     </div>
   </section>
 
-  <!-- 烟花落款 -->
   <section class="screen end hidden" id="end">
     <canvas class="fw" id="fw"></canvas>
     <div class="end-inner">
@@ -232,7 +219,6 @@ h1,h2,p{margin:0}
     </div>
   </section>
 
-  <!-- 信 -->
   <section class="screen letter hidden" id="letter">
     <article class="sheet" id="sheet"></article>
   </section>
@@ -245,7 +231,7 @@ h1,h2,p{margin:0}
   var N = 18;
   var DUR = 2600;
   var photos = [];
-  for (var k = 1; k <= N; k++) photos.push("photos/" + (k < 10 ? "0" + k : k) + ".jpg");
+  for (var k = 1; k <= N; k++) photos.push("photos/" + (k < 10 ? "0" + k : k) + ".jpg?v=2");
 
   var LETTER = [
     "全世界最可爱、最温柔、最美丽、最大方的莹宝：",
@@ -264,7 +250,6 @@ h1,h2,p{margin:0}
   var $ = function(id){ return document.getElementById(id); };
   var lock=$("lock"), opening=$("opening"), reel=$("reel"), end=$("end"), letter=$("letter");
 
-  /* ---------- 星空 / 雪 ---------- */
   (function(){
     var sky=$("sky");
     for(var i=0;i<70;i++){ var s=document.createElement("i"); s.style.left=Math.random()*100+"%"; s.style.top=Math.random()*100+"%"; s.style.animationDelay=(Math.random()*3)+"s"; sky.appendChild(s); }
@@ -272,7 +257,6 @@ h1,h2,p{margin:0}
     for(var j=0;j<26;j++){ var f=document.createElement("span"); f.textContent=["❄","✦","•","❅"][j%4]; f.style.left=Math.random()*100+"%"; f.style.animationDuration=(7+Math.random()*9)+"s"; f.style.animationDelay=(Math.random()*9)+"s"; f.style.opacity=(0.25+Math.random()*0.5); layer.appendChild(f); }
   })();
 
-  /* ---------- 锁屏密码 ---------- */
   (function(){
     var dots=$("dots"), keypad=$("keypad"), msg=$("lockMsg"), buf="";
     for(var i=0;i<7;i++) dots.appendChild(document.createElement("i"));
@@ -303,11 +287,10 @@ h1,h2,p{margin:0}
     function unlock(){
       lock.classList.add("hidden");
       opening.classList.remove("hidden");
-      musicOn();
     }
   })();
 
-  /* ---------- 开场 -> 相册 ---------- */
+  /* 开场 -> 相册（音乐与照片同步开始） */
   $("startBtn").addEventListener("click", function(){
     opening.classList.add("hidden");
     reel.classList.remove("hidden");
@@ -315,7 +298,6 @@ h1,h2,p{margin:0}
     musicOn();
   });
 
-  /* ---------- 相册（单图 + 模糊衬底） ---------- */
   var frameA=$("frameA"), frameB=$("frameB"), bars=$("bars"), cntEl=$("cnt"),
       likeBtn=$("likeBtn"), likeCount=$("likeCount"), heart=$("heart"), pauseIcon=$("pauseIcon"),
       idx=0, playing=true, liked=false, rafId=null, startAt=0, prog=0, curLayer=0, loadToken=0;
@@ -330,19 +312,22 @@ h1,h2,p{margin:0}
 
   function setPhoto(i){
     idx=Math.max(0,Math.min(N-1,i));
-    var show = curLayer===0 ? frameB : frameA;   // 未显示的那一层
+    var show = curLayer===0 ? frameB : frameA;
     var hide = curLayer===0 ? frameA : frameB;
     var token = ++loadToken;
-    show.onload = function(){
+    var loader = new Image();
+    loader.onload = function(){
       if(token !== loadToken) return;
+      show.style.backgroundImage = "url(" + photos[idx] + ")";
       show.classList.add("on");
       hide.classList.remove("on");
-      curLayer = 1-curLayer;
+      curLayer = 1 - curLayer;
       var names=["kenIn","kenPan","kenOut"];
       show.style.animation="none"; void show.offsetWidth;
       show.style.animation=names[idx%3]+" "+((DUR+600)/1000)+"s ease-out both";
     };
-    show.src=photos[idx];
+    loader.onerror = function(){ if(token !== loadToken) return; show.style.backgroundImage="url("+photos[idx]+")"; show.classList.add("on"); hide.classList.remove("on"); curLayer=1-curLayer; };
+    loader.src = photos[idx];
     var bs=bars.children;
     for(var k=0;k<N;k++){ bs[k].className = k<idx ? "done" : ""; if(k===idx) bs[k].querySelector("b").style.transform="scaleX(0)"; }
     cntEl.textContent="第 "+(idx+1)+" / "+N+" 张";
@@ -385,7 +370,6 @@ h1,h2,p{margin:0}
     startFireworks();
   }
 
-  /* 手势：上下滑 / 单击 / 双击 */
   (function(){
     var tap=$("tap"), y0=null, lastTap=0, tapTimer=null;
     tap.addEventListener("touchstart", function(e){ if(e.touches.length>1) return; y0=e.touches[0].clientY; }, {passive:true});
@@ -417,39 +401,39 @@ h1,h2,p{margin:0}
   $("gridBtn").addEventListener("click", function(){ $("grid").classList.remove("hidden"); });
   $("gridClose").addEventListener("click", function(){ $("grid").classList.add("hidden"); });
 
-  /* ---------- 烟花 ---------- */
+  /* 烟花（浪漫柔和） */
   var fwId=null;
   function startFireworks(){
     var c=$("fw"); if(!c) return;
     var ctx=c.getContext("2d"), dpr=Math.min(2, window.devicePixelRatio||1);
     function resize(){ c.width=c.clientWidth*dpr; c.height=c.clientHeight*dpr; }
     resize(); window.addEventListener("resize", resize);
-    var rockets=[], sparks=[], last=0;
-    function rocket(){
-      rockets.push({x:c.clientWidth*(0.15+Math.random()*0.7), y:c.clientHeight+12, vy:-(9+Math.random()*4.5), hue:Math.floor(Math.random()*360)});
-    }
-    function explode(x,y,hue){
-      var n=60+Math.floor(Math.random()*36);
+    var W=0,H=0, rockets=[], sparks=[], last=0;
+    var palette=[[255,107,157],[255,143,171],[255,209,102],[201,182,255],[255,255,255],[255,120,130],[255,90,120]];
+    function rocket(){ rockets.push({x:W*(0.15+Math.random()*0.7), y:H+14, vy:-(8.5+Math.random()*4), col:palette[Math.floor(Math.random()*palette.length)]}); }
+    function explode(x,y){
+      var n=64+Math.floor(Math.random()*30);
       for(var i=0;i<n;i++){
-        var a=Math.random()*Math.PI*2, sp=1+Math.random()*5;
-        sparks.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,hue:hue+Math.random()*46-23});
+        var a=Math.random()*Math.PI*2, sp=0.8+Math.random()*4.6;
+        sparks.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,dec:0.008+Math.random()*0.01,col:palette[Math.floor(Math.random()*palette.length)]});
       }
     }
     function frame(t){
-      if(t-last>460){ rocket(); last=t; }
-      ctx.clearRect(0,0,c.clientWidth,c.clientHeight);
+      if(t-last>430){ rocket(); last=t; }
+      W=c.clientWidth; H=c.clientHeight;
+      ctx.clearRect(0,0,W,H);
       ctx.globalCompositeOperation="lighter";
       for(var i=rockets.length-1;i>=0;i--){
-        var r=rockets[i]; r.y+=r.vy; r.vy+=0.12;
-        ctx.fillStyle="hsla("+r.hue+",90%,72%,.95)";
-        ctx.beginPath(); ctx.arc(r.x,r.y,2.4,0,Math.PI*2); ctx.fill();
-        if(r.vy>-2.2){ explode(r.x,r.y,r.hue); rockets.splice(i,1); }
+        var r=rockets[i]; r.y+=r.vy; r.vy+=0.09;
+        ctx.fillStyle="rgba(255,222,185,.9)";
+        ctx.beginPath(); ctx.arc(r.x,r.y,1.8,0,Math.PI*2); ctx.fill();
+        if(r.vy>-2){ explode(r.x,r.y); rockets.splice(i,1); }
       }
       for(var j=sparks.length-1;j>=0;j--){
-        var s=sparks[j]; s.x+=s.vx; s.y+=s.vy; s.vy+=0.045; s.life-=0.013;
+        var s=sparks[j]; s.x+=s.vx; s.y+=s.vy; s.vy+=0.035; s.life-=s.dec;
         if(s.life<=0){ sparks.splice(j,1); continue; }
-        ctx.fillStyle="hsla("+s.hue+",88%,66%,"+s.life+")";
-        ctx.fillRect(s.x,s.y,2.2,2.2);
+        ctx.fillStyle="rgba("+s.col[0]+","+s.col[1]+","+s.col[2]+","+s.life+")";
+        ctx.beginPath(); ctx.arc(s.x,s.y, 1.6+2.6*s.life, 0, Math.PI*2); ctx.fill();
       }
       fwId=requestAnimationFrame(frame);
     }
@@ -458,7 +442,6 @@ h1,h2,p{margin:0}
   }
   function stopFireworks(){ if(fwId){ cancelAnimationFrame(fwId); fwId=null; } }
 
-  /* ---------- 落款 -> 信 / 回看 ---------- */
   $("againBtn").addEventListener("click", function(){
     stopFireworks();
     end.classList.add("hidden"); reel.classList.remove("hidden");
@@ -475,8 +458,8 @@ h1,h2,p{margin:0}
     sheet.scrollTop=0;
   });
 
-  /* ---------- 配乐 ---------- */
-  var audio=new Audio("song.mp3"), played=false;
+  /* 配乐（预加载，与照片同步播放） */
+  var audio=new Audio("song.mp3?v=2"), played=false;
   audio.loop=true; audio.preload="auto"; audio.load();
   function musicOn(){
     audio.play().then(function(){ played=true; $("musicBtn").classList.add("on"); }).catch(function(){});
