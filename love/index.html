@@ -245,7 +245,7 @@ h1,h2,p{margin:0}
   var N = 18;
   var DUR = 2600;
   var photos = [];
-  for (var k = 1; k <= N; k++) photos.push("photos/" + (k < 10 ? "0" + k : k) + ".webp");
+  for (var k = 1; k <= N; k++) photos.push("photos/" + (k < 10 ? "0" + k : k) + ".jpg");
 
   var LETTER = [
     "全世界最可爱、最温柔、最美丽、最大方的莹宝：",
@@ -476,9 +476,12 @@ h1,h2,p{margin:0}
   });
 
   /* ---------- 配乐 ---------- */
-  var audio=null, played=false;
-  function musicOn(){ if(!audio){ audio=new Audio("song.mp3"); audio.loop=true; } audio.play().catch(function(){}); played=true; $("musicBtn").classList.add("on"); }
-  function musicOff(){ if(audio) audio.pause(); played=false; $("musicBtn").classList.remove("on"); }
+  var audio=new Audio("song.mp3"), played=false;
+  audio.loop=true; audio.preload="auto"; audio.load();
+  function musicOn(){
+    audio.play().then(function(){ played=true; $("musicBtn").classList.add("on"); }).catch(function(){});
+  }
+  function musicOff(){ audio.pause(); played=false; $("musicBtn").classList.remove("on"); }
   $("musicBtn").addEventListener("click", function(){ played ? musicOff() : musicOn(); });
 })();
 </script>
