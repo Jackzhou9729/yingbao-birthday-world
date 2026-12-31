@@ -75,19 +75,21 @@ h1,h2,p{margin:0}
 
 /* ---------- 相册（抖音式，单图 + 模糊衬底） ---------- */
 .reel{position:absolute;inset:0;z-index:5;background:#05060e;overflow:hidden}
-.wash{position:absolute;inset:0;background-position:center;background-size:cover;
-  filter:blur(32px) saturate(1.15);transform:scale(1.25);opacity:.55;transition:background-image .5s ease}
-.frame-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
-  will-change:transform,opacity;transition:opacity .4s ease}
-@keyframes kenIn{from{transform:scale(1.02)}to{transform:scale(1.13)}}
-@keyframes kenOut{from{transform:scale(1.13)}to{transform:scale(1.02)}}
-@keyframes kenPan{from{transform:scale(1.06) translateY(1.5%)}to{transform:scale(1.14) translateY(-1.5%)}}
+.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  will-change:transform,opacity;opacity:0;transition:opacity .7s ease}
+.frame.on{opacity:1}
+.warm{position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,214,160,.13) 0%,rgba(140,80,50,.05) 45%,rgba(70,40,25,.34) 100%),
+    radial-gradient(ellipse at 50% 28%,rgba(255,190,120,.15),transparent 62%)}
+@keyframes kenIn{from{transform:scale(1.015)}to{transform:scale(1.085)}}
+@keyframes kenOut{from{transform:scale(1.085)}to{transform:scale(1.015)}}
+@keyframes kenPan{from{transform:scale(1.04) translateY(1%)}to{transform:scale(1.09) translateY(-1%)}}
 .bars{position:absolute;left:12px;right:12px;top:calc(var(--top) + 4px);display:flex;gap:4px;z-index:9;pointer-events:none}
 .bars i{flex:1;height:2.5px;border-radius:3px;background:#ffffff30;overflow:hidden}
 .bars i b{display:block;height:100%;width:100%;background:#fff6df;transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
 .bars i.done b{transform:scaleX(1)}
 .shade{position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,#05061199 0%,#05061100 13%,#05061100 62%,#0506119e 84%,#050612e6 100%)}
+  background:linear-gradient(180deg,rgba(30,16,8,.28) 0%,rgba(30,16,8,0) 20%,rgba(30,16,8,0) 72%,rgba(30,16,8,.42) 100%)}
 .tap{position:absolute;inset:0;z-index:5}
 .rail{position:absolute;right:11px;bottom:clamp(100px,17vh,168px);z-index:8;display:flex;flex-direction:column;align-items:center;gap:18px}
 .rail button{width:47px;height:47px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -179,8 +181,9 @@ h1,h2,p{margin:0}
 
   <!-- 相册 -->
   <section class="reel hidden" id="reel">
-    <div class="wash" id="wash"></div>
-    <img class="frame-img" id="frameImg" alt="" />
+    <img class="frame on" id="frameA" alt="" />
+    <img class="frame" id="frameB" alt="" />
+    <div class="warm"></div>
     <div class="bars" id="bars"></div>
     <div class="shade"></div>
     <div class="tap" id="tap"></div>
@@ -300,6 +303,7 @@ h1,h2,p{margin:0}
     function unlock(){
       lock.classList.add("hidden");
       opening.classList.remove("hidden");
+      musicOn();
     }
   })();
 
@@ -312,9 +316,9 @@ h1,h2,p{margin:0}
   });
 
   /* ---------- 相册（单图 + 模糊衬底） ---------- */
-  var wash=$("wash"), frameImg=$("frameImg"), bars=$("bars"), cntEl=$("cnt"),
+  var frameA=$("frameA"), frameB=$("frameB"), bars=$("bars"), cntEl=$("cnt"),
       likeBtn=$("likeBtn"), likeCount=$("likeCount"), heart=$("heart"), pauseIcon=$("pauseIcon"),
-      idx=0, playing=true, liked=false, rafId=null, startAt=0, prog=0;
+      idx=0, playing=true, liked=false, rafId=null, startAt=0, prog=0, curLayer=0, loadToken=0;
 
   function build(){
     for(var i=0;i<N;i++){ var b=document.createElement("i"); b.innerHTML="<b></b>"; bars.appendChild(b); }
@@ -326,19 +330,19 @@ h1,h2,p{margin:0}
 
   function setPhoto(i){
     idx=Math.max(0,Math.min(N-1,i));
-    // 模糊衬底先切换，保证任何时刻都不是黑屏
-    wash.style.backgroundImage="url("+photos[idx]+")";
-    // 用离屏 Image 先解码，避免闪烁
-    var loader=new Image();
-    loader.onload=function(){
-      frameImg.src=loader.src;
-      frameImg.style.opacity="1";
+    var show = curLayer===0 ? frameB : frameA;   // 未显示的那一层
+    var hide = curLayer===0 ? frameA : frameB;
+    var token = ++loadToken;
+    show.onload = function(){
+      if(token !== loadToken) return;
+      show.classList.add("on");
+      hide.classList.remove("on");
+      curLayer = 1-curLayer;
       var names=["kenIn","kenPan","kenOut"];
-      frameImg.style.animation="none"; void frameImg.offsetWidth;
-      frameImg.style.animation=names[idx%3]+" "+((DUR+600)/1000)+"s ease-out both";
+      show.style.animation="none"; void show.offsetWidth;
+      show.style.animation=names[idx%3]+" "+((DUR+600)/1000)+"s ease-out both";
     };
-    frameImg.style.opacity="0";
-    loader.src=photos[idx];
+    show.src=photos[idx];
     var bs=bars.children;
     for(var k=0;k<N;k++){ bs[k].className = k<idx ? "done" : ""; if(k===idx) bs[k].querySelector("b").style.transform="scaleX(0)"; }
     cntEl.textContent="第 "+(idx+1)+" / "+N+" 张";
