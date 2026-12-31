@@ -80,8 +80,11 @@ h1,h2,p{margin:0}
 .bars i b{display:block;height:100%;width:100%;background:#fff6df;transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
 .bars i.done b{transform:scaleX(1)}
 .track{position:absolute;inset:0;transition:transform .36s cubic-bezier(.2,.72,.24,1)}
-.slide{position:absolute;left:0;right:0;top:0;height:100%;display:flex;align-items:center;justify-content:center}
-.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide{position:absolute;left:0;right:0;top:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+@keyframes kenIn{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+@keyframes kenOut{from{transform:scale(1.13)}to{transform:scale(1.02)}}
+@keyframes kenPan{from{transform:scale(1.06) translateY(1.5%)}to{transform:scale(1.14) translateY(-1.5%)}}
 .shade{position:absolute;inset:0;z-index:3;pointer-events:none;
   background:linear-gradient(180deg,#05061199 0%,#05061100 13%,#05061100 62%,#0506119e 84%,#050612e6 100%)}
 .tap{position:absolute;inset:0;z-index:5}
@@ -95,6 +98,11 @@ h1,h2,p{margin:0}
 .meta{position:absolute;left:16px;right:70px;bottom:clamp(86px,14.5vh,140px);z-index:8;text-align:left;pointer-events:none}
 .meta .t{font:600 17px/1.4 var(--serif);color:#fff6ea;text-shadow:0 2px 14px #000c;letter-spacing:.02em}
 .meta .c{font-size:12px;color:#fff6eacd;margin-top:5px;letter-spacing:.05em}
+.opening-title{position:absolute;left:0;right:0;top:30%;z-index:8;text-align:center;pointer-events:none;opacity:0}
+.opening-title.show{animation:titleFade 3.4s ease forwards}
+.opening-title .yr{font:700 clamp(34px,9.5vw,54px)/1.05 -apple-system,sans-serif;color:#fff;letter-spacing:.05em;text-shadow:0 4px 32px #000d}
+.opening-title .sub{font:400 clamp(15px,2.2vh,19px)/1.7 var(--serif);color:#ffdda6;margin-top:10px;letter-spacing:.3em;text-shadow:0 2px 14px #000d}
+@keyframes titleFade{0%{opacity:0;transform:translateY(16px)}14%{opacity:1;transform:none}74%{opacity:1}100%{opacity:0}}
 .heart{position:absolute;left:50%;top:42%;z-index:11;font-size:88px;line-height:1;color:#ff5a7a;
   text-shadow:0 6px 30px #ff2f5a66;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;filter:drop-shadow(0 2px 10px #0006)}
 .heart.pop{animation:heart .85s cubic-bezier(.16,.84,.44,1) forwards}
@@ -188,6 +196,10 @@ h1,h2,p{margin:0}
       <div class="t">我们走过的路</div>
       <div class="c" id="cnt">第 1 / 18 张</div>
     </div>
+    <div class="opening-title" id="openingTitle">
+      <div class="yr">2026 → 2027</div>
+      <div class="sub">一起走过的这一年</div>
+    </div>
     <div class="heart" id="heart">❤</div>
     <div class="pause" id="pauseIcon"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></div>
     <button class="music-btn" id="musicBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
@@ -209,7 +221,7 @@ h1,h2,p{margin:0}
     <p>还有很多个一起跨年的时刻，等着我们。</p>
     <div class="btns">
       <button class="btn ghost" id="againBtn">再看一遍</button>
-      <button class="btn" id="letterBtn">读一封信</button>
+      <button class="btn" id="letterBtn">给莹宝的一封信</button>
     </div>
   </section>
 
@@ -293,6 +305,7 @@ h1,h2,p{margin:0}
     opening.classList.add("hidden");
     reel.classList.remove("hidden");
     startReel();
+    musicOn();
   });
 
   /* ---------- 相册 ---------- */
@@ -327,6 +340,18 @@ h1,h2,p{margin:0}
     var bs=bars.children; for(var k=0;k<N;k++){ bs[k].className = k<idx ? "done" : ""; if(k===idx){ bs[k].querySelector("b").style.transform="scaleX(0)"; } }
     cntEl.textContent="第 "+(idx+1)+" / "+N+" 张";
     ensureLoaded(idx);
+    // 镜头推拉（Ken Burns）：让照片像视频一样缓慢运镜
+    var im=slideImgs[idx];
+    if(im){
+      var names=["kenIn","kenPan","kenOut"];
+      im.style.animation="none"; void im.offsetWidth;
+      im.style.animation=names[idx%3]+" "+((DUR+600)/1000)+"s ease-out both";
+    }
+  }
+
+  function playTitle(){
+    var t=$("openingTitle"); if(!t) return;
+    t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
   }
 
   function tick(now){
@@ -343,7 +368,7 @@ h1,h2,p{margin:0}
     rafId=requestAnimationFrame(tick);
   }
 
-  function startReel(){ build(); goTo(0); playing=true; rafId=requestAnimationFrame(tick); }
+  function startReel(){ build(); goTo(0); playing=true; rafId=requestAnimationFrame(tick); playTitle(); }
 
   function togglePlay(){
     playing=!playing;
@@ -394,7 +419,7 @@ h1,h2,p{margin:0}
   $("gridClose").addEventListener("click", function(){ $("grid").classList.add("hidden"); });
 
   /* ---------- 落款 -> 信 ---------- */
-  $("againBtn").addEventListener("click", function(){ end.classList.add("hidden"); reel.classList.remove("hidden"); goTo(0); playing=true; startAt=performance.now(); prog=0; cancelAnimationFrame(rafId); rafId=requestAnimationFrame(tick); });
+  $("againBtn").addEventListener("click", function(){ end.classList.add("hidden"); reel.classList.remove("hidden"); goTo(0); playing=true; startAt=performance.now(); prog=0; cancelAnimationFrame(rafId); rafId=requestAnimationFrame(tick); playTitle(); });
   $("letterBtn").addEventListener("click", function(){
     end.classList.add("hidden"); letter.classList.remove("hidden");
     var sheet=$("sheet"); sheet.innerHTML="";
