@@ -302,12 +302,12 @@ h1,h2,p{margin:0}
   function build(){
     for(var i=0;i<N;i++){
       var s=document.createElement("div"); s.className="slide"; s.style.top=(i*100)+"%";
-      var img=document.createElement("img"); img.src=photos[i]; img.alt="照片 "+(i+1); img.draggable=false; img.loading="lazy";
+      var img=document.createElement("img"); img.src=photos[i]; img.alt="照片 "+(i+1); img.draggable=false;
       s.appendChild(img); track.appendChild(s);
       var b=document.createElement("i"); b.innerHTML="<b></b>"; bars.appendChild(b);
     }
     var g=$("gridBox");
-    for(var j=0;j<N;j++){ var t=document.createElement("button"); var m=document.createElement("img"); m.src=photos[j]; m.loading="lazy"; t.appendChild(m); (function(jj){ t.addEventListener("click",function(){ goTo(jj); $("grid").classList.add("hidden"); }); })(j); g.appendChild(t); }
+    for(var j=0;j<N;j++){ var t=document.createElement("button"); var m=document.createElement("img"); m.src=photos[j]; t.appendChild(m); (function(jj){ t.addEventListener("click",function(){ goTo(jj); $("grid").classList.add("hidden"); }); })(j); g.appendChild(t); }
   }
 
   function goTo(i){
