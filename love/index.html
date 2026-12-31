@@ -73,18 +73,19 @@ h1,h2,p{margin:0}
   background:linear-gradient(118deg,#fff5d6,#ffdcbc);box-shadow:inset 0 1px 1px #fff,0 6px 36px #f9b9852a}
 .btn.ghost{background:#ffffff1f;color:#fff3dc;border:1px solid #ffffff47;box-shadow:none}
 
-/* ---------- 相册（抖音式） ---------- */
+/* ---------- 相册（抖音式，单图 + 模糊衬底） ---------- */
 .reel{position:absolute;inset:0;z-index:5;background:#05060e;overflow:hidden}
+.wash{position:absolute;inset:0;background-position:center;background-size:cover;
+  filter:blur(32px) saturate(1.15);transform:scale(1.25);opacity:.55;transition:background-image .5s ease}
+.frame-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  will-change:transform,opacity;transition:opacity .4s ease}
+@keyframes kenIn{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+@keyframes kenOut{from{transform:scale(1.13)}to{transform:scale(1.02)}}
+@keyframes kenPan{from{transform:scale(1.06) translateY(1.5%)}to{transform:scale(1.14) translateY(-1.5%)}}
 .bars{position:absolute;left:12px;right:12px;top:calc(var(--top) + 4px);display:flex;gap:4px;z-index:9;pointer-events:none}
 .bars i{flex:1;height:2.5px;border-radius:3px;background:#ffffff30;overflow:hidden}
 .bars i b{display:block;height:100%;width:100%;background:#fff6df;transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
 .bars i.done b{transform:scaleX(1)}
-.track{position:absolute;inset:0;transition:transform .36s cubic-bezier(.2,.72,.24,1)}
-.slide{position:absolute;left:0;right:0;top:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.slide img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
-@keyframes kenIn{from{transform:scale(1.02)}to{transform:scale(1.13)}}
-@keyframes kenOut{from{transform:scale(1.13)}to{transform:scale(1.02)}}
-@keyframes kenPan{from{transform:scale(1.06) translateY(1.5%)}to{transform:scale(1.14) translateY(-1.5%)}}
 .shade{position:absolute;inset:0;z-index:3;pointer-events:none;
   background:linear-gradient(180deg,#05061199 0%,#05061100 13%,#05061100 62%,#0506119e 84%,#050612e6 100%)}
 .tap{position:absolute;inset:0;z-index:5}
@@ -128,12 +129,14 @@ h1,h2,p{margin:0}
 .grid .g img{width:100%;height:100%;object-fit:cover;display:block}
 .grid .close{position:absolute;top:calc(var(--top) + 8px);right:14px;width:38px;height:38px;border-radius:50%;background:#ffffff1c;color:#fff;font-size:20px}
 
-/* ---------- 落款 ---------- */
-.end{background:radial-gradient(ellipse at 50% 34%,#1b2a6c 0%,#05060ef2 72%)}
-.end .or{font-size:12px;letter-spacing:.5em;color:#ffd88a;margin-bottom:16px}
-.end h2{font:500 clamp(25px,5vh,34px)/1.5 var(--serif);color:#fff4dc;letter-spacing:.04em;text-shadow:0 3px 22px #0009;white-space:pre-line;margin-bottom:14px}
-.end p{font:400 clamp(14px,2.1vh,17px)/1.9 var(--serif);color:#f0e4cbdd;text-shadow:0 2px 12px #0009}
-.end .btns{display:flex;gap:12px;margin-top:30px}
+/* ---------- 烟花落款 ---------- */
+.end{background:radial-gradient(ellipse at 50% 82%,#1b2a6c 0%,#05060e 72%)}
+.fw{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.end-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+.end .or{font-size:12px;letter-spacing:.5em;color:#ffd88a;margin-bottom:14px}
+.end .greet{font:600 clamp(30px,8vw,44px)/1.35 var(--serif);color:#fff6ea;letter-spacing:.04em;text-shadow:0 3px 24px #000d}
+.end p{font:400 clamp(14px,2.1vh,17px)/1.9 var(--serif);color:#f0e4cbdd;text-shadow:0 2px 12px #000d}
+.end .btns{display:flex;gap:12px;margin-top:28px}
 .end .btn{margin-top:0;min-width:150px;padding:0 26px}
 
 /* ---------- 信 ---------- */
@@ -176,8 +179,9 @@ h1,h2,p{margin:0}
 
   <!-- 相册 -->
   <section class="reel hidden" id="reel">
+    <div class="wash" id="wash"></div>
+    <img class="frame-img" id="frameImg" alt="" />
     <div class="bars" id="bars"></div>
-    <div class="track" id="track"></div>
     <div class="shade"></div>
     <div class="tap" id="tap"></div>
     <div class="rail">
@@ -212,16 +216,16 @@ h1,h2,p{margin:0}
     </div>
   </section>
 
-  <!-- 落款 -->
+  <!-- 烟花落款 -->
   <section class="screen end hidden" id="end">
-    <div class="or">✦ ✦ ✦</div>
-    <h2>今年，我们依旧在。</h2>
-    <p>感恩遇见，感恩相爱，感恩有你。</p>
-    <p>明年的跨年，我也希望依旧在。</p>
-    <p>还有很多个一起跨年的时刻，等着我们。</p>
-    <div class="btns">
-      <button class="btn ghost" id="againBtn">再看一遍</button>
-      <button class="btn" id="letterBtn">给莹宝的一封信</button>
+    <canvas class="fw" id="fw"></canvas>
+    <div class="end-inner">
+      <div class="or">✦ ✦ ✦</div>
+      <div class="greet">新年快乐</div>
+      <div class="btns">
+        <button class="btn ghost" id="againBtn">再看一遍</button>
+        <button class="btn" id="letterBtn">给莹宝的一封信</button>
+      </div>
     </div>
   </section>
 
@@ -236,7 +240,7 @@ h1,h2,p{margin:0}
   "use strict";
   var PASSWORD = "1314520";
   var N = 18;
-  var DUR = 2600; // 每张播放时长 ms
+  var DUR = 2600;
   var photos = [];
   for (var k = 1; k <= N; k++) photos.push("photos/" + (k < 10 ? "0" + k : k) + ".webp");
 
@@ -287,7 +291,6 @@ h1,h2,p{margin:0}
       });
       keypad.appendChild(b);
     });
-    // 也支持键盘输入
     document.addEventListener("keydown", function(e){
       if(lock.classList.contains("hidden")) return;
       if(/^[0-9]$/.test(e.key)){ buf+=e.key; if(buf.length>7) buf=buf.slice(0,7); render();
@@ -308,46 +311,41 @@ h1,h2,p{margin:0}
     musicOn();
   });
 
-  /* ---------- 相册 ---------- */
-  var track=$("track"), bars=$("bars"), cntEl=$("cnt"), likeBtn=$("likeBtn"), likeCount=$("likeCount"),
-      heart=$("heart"), pauseIcon=$("pauseIcon"), idx=0, playing=true, liked=false, rafId=null, startAt=0, prog=0;
-  var slideImgs=[];
+  /* ---------- 相册（单图 + 模糊衬底） ---------- */
+  var wash=$("wash"), frameImg=$("frameImg"), bars=$("bars"), cntEl=$("cnt"),
+      likeBtn=$("likeBtn"), likeCount=$("likeCount"), heart=$("heart"), pauseIcon=$("pauseIcon"),
+      idx=0, playing=true, liked=false, rafId=null, startAt=0, prog=0;
 
   function build(){
-    for(var i=0;i<N;i++){
-      var s=document.createElement("div"); s.className="slide"; s.style.top=(i*100)+"%";
-      var img=document.createElement("img"); img.alt="照片 "+(i+1); img.draggable=false; img.dataset.src=photos[i];
-      s.appendChild(img); track.appendChild(s);
-      slideImgs.push(img);
-      var b=document.createElement("i"); b.innerHTML="<b></b>"; bars.appendChild(b);
-    }
+    for(var i=0;i<N;i++){ var b=document.createElement("i"); b.innerHTML="<b></b>"; bars.appendChild(b); }
     var g=$("gridBox");
     for(var j=0;j<N;j++){ var t=document.createElement("button"); var m=document.createElement("img"); m.src=photos[j]; m.loading="lazy"; t.appendChild(m); (function(jj){ t.addEventListener("click",function(){ goTo(jj); $("grid").classList.add("hidden"); }); })(j); g.appendChild(t); }
   }
 
-  // 滑动窗口预加载：只解码当前及前后几张，保证流畅不卡顿
-  function ensureLoaded(i){
-    for(var k=i-3;k<=i+3;k++){
-      if(k<0||k>=N) continue;
-      var img=slideImgs[k];
-      if(img && !img.src){ img.src=img.dataset.src; }
-    }
+  function preload(i){ if(i>=0 && i<N){ var im=new Image(); im.src=photos[i]; } }
+
+  function setPhoto(i){
+    idx=Math.max(0,Math.min(N-1,i));
+    // 模糊衬底先切换，保证任何时刻都不是黑屏
+    wash.style.backgroundImage="url("+photos[idx]+")";
+    // 用离屏 Image 先解码，避免闪烁
+    var loader=new Image();
+    loader.onload=function(){
+      frameImg.src=loader.src;
+      frameImg.style.opacity="1";
+      var names=["kenIn","kenPan","kenOut"];
+      frameImg.style.animation="none"; void frameImg.offsetWidth;
+      frameImg.style.animation=names[idx%3]+" "+((DUR+600)/1000)+"s ease-out both";
+    };
+    frameImg.style.opacity="0";
+    loader.src=photos[idx];
+    var bs=bars.children;
+    for(var k=0;k<N;k++){ bs[k].className = k<idx ? "done" : ""; if(k===idx) bs[k].querySelector("b").style.transform="scaleX(0)"; }
+    cntEl.textContent="第 "+(idx+1)+" / "+N+" 张";
+    preload(idx+1); preload(idx-1);
   }
 
-  function goTo(i){
-    idx=Math.max(0,Math.min(N-1,i)); startAt=performance.now(); prog=0;
-    track.style.transform="translateY(-"+idx*100+"%)";
-    var bs=bars.children; for(var k=0;k<N;k++){ bs[k].className = k<idx ? "done" : ""; if(k===idx){ bs[k].querySelector("b").style.transform="scaleX(0)"; } }
-    cntEl.textContent="第 "+(idx+1)+" / "+N+" 张";
-    ensureLoaded(idx);
-    // 镜头推拉（Ken Burns）：让照片像视频一样缓慢运镜
-    var im=slideImgs[idx];
-    if(im){
-      var names=["kenIn","kenPan","kenOut"];
-      im.style.animation="none"; void im.offsetWidth;
-      im.style.animation=names[idx%3]+" "+((DUR+600)/1000)+"s ease-out both";
-    }
-  }
+  function goTo(i){ setPhoto(i); startAt=performance.now(); prog=0; }
 
   function playTitle(){
     var t=$("openingTitle"); if(!t) return;
@@ -357,18 +355,17 @@ h1,h2,p{margin:0}
   function tick(now){
     if(!playing){ startAt=now-prog; rafId=requestAnimationFrame(tick); return; }
     var el=now-startAt; prog=el;
-    var bs=bars.children;
-    var seg=Math.min(1, el/DUR);
-    var b=bs[idx] ? bs[idx].querySelector("b") : null; if(b) b.style.transform="scaleX("+seg+")";
+    var b=bars.children[idx] ? bars.children[idx].querySelector("b") : null;
+    if(b) b.style.transform="scaleX("+Math.min(1,el/DUR)+")";
     if(el>=DUR){
       if(idx>=N-1){ finish(); return; }
       goTo(idx+1); startAt=now; prog=0;
-      bs=bars.children; if(bs[idx-1]) bs[idx-1].className="done";
+      if(bars.children[idx-1]) bars.children[idx-1].className="done";
     }
     rafId=requestAnimationFrame(tick);
   }
 
-  function startReel(){ build(); goTo(0); playing=true; rafId=requestAnimationFrame(tick); playTitle(); }
+  function startReel(){ build(); setPhoto(0); playing=true; rafId=requestAnimationFrame(tick); playTitle(); }
 
   function togglePlay(){
     playing=!playing;
@@ -381,21 +378,19 @@ h1,h2,p{margin:0}
     playing=false; cancelAnimationFrame(rafId);
     reel.classList.add("hidden");
     end.classList.remove("hidden");
-    if(!played) musicOff();
+    startFireworks();
   }
 
   /* 手势：上下滑 / 单击 / 双击 */
   (function(){
     var tap=$("tap"), y0=null, lastTap=0, tapTimer=null;
     tap.addEventListener("touchstart", function(e){ if(e.touches.length>1) return; y0=e.touches[0].clientY; }, {passive:true});
-    tap.addEventListener("touchmove", function(e){ if(y0==null) return; var dy=e.touches[0].clientY-y0; if(Math.abs(dy)>8){ track.style.transition="none"; track.style.transform="translateY(calc(-"+idx*100+"% + "+dy+"px))"; } }, {passive:true});
     tap.addEventListener("touchend", function(e){
       if(y0==null) return; var dy=e.changedTouches[0].clientY-y0; y0=null;
-      track.style.transition=""; track.style.transform="translateY(-"+idx*100+"%)";
       if(dy < -60){ if(idx<N-1) goTo(idx+1); }
       else if(dy > 60){ if(idx>0) goTo(idx-1); }
     });
-    tap.addEventListener("click", function(e){
+    tap.addEventListener("click", function(){
       var now=Date.now();
       if(now-lastTap < 320){ clearTimeout(tapTimer); doLike(); lastTap=0; return; }
       lastTap=now;
@@ -418,12 +413,60 @@ h1,h2,p{margin:0}
   $("gridBtn").addEventListener("click", function(){ $("grid").classList.remove("hidden"); });
   $("gridClose").addEventListener("click", function(){ $("grid").classList.add("hidden"); });
 
-  /* ---------- 落款 -> 信 ---------- */
-  $("againBtn").addEventListener("click", function(){ end.classList.add("hidden"); reel.classList.remove("hidden"); goTo(0); playing=true; startAt=performance.now(); prog=0; cancelAnimationFrame(rafId); rafId=requestAnimationFrame(tick); playTitle(); });
+  /* ---------- 烟花 ---------- */
+  var fwId=null;
+  function startFireworks(){
+    var c=$("fw"); if(!c) return;
+    var ctx=c.getContext("2d"), dpr=Math.min(2, window.devicePixelRatio||1);
+    function resize(){ c.width=c.clientWidth*dpr; c.height=c.clientHeight*dpr; }
+    resize(); window.addEventListener("resize", resize);
+    var rockets=[], sparks=[], last=0;
+    function rocket(){
+      rockets.push({x:c.clientWidth*(0.15+Math.random()*0.7), y:c.clientHeight+12, vy:-(9+Math.random()*4.5), hue:Math.floor(Math.random()*360)});
+    }
+    function explode(x,y,hue){
+      var n=60+Math.floor(Math.random()*36);
+      for(var i=0;i<n;i++){
+        var a=Math.random()*Math.PI*2, sp=1+Math.random()*5;
+        sparks.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,hue:hue+Math.random()*46-23});
+      }
+    }
+    function frame(t){
+      if(t-last>460){ rocket(); last=t; }
+      ctx.clearRect(0,0,c.clientWidth,c.clientHeight);
+      ctx.globalCompositeOperation="lighter";
+      for(var i=rockets.length-1;i>=0;i--){
+        var r=rockets[i]; r.y+=r.vy; r.vy+=0.12;
+        ctx.fillStyle="hsla("+r.hue+",90%,72%,.95)";
+        ctx.beginPath(); ctx.arc(r.x,r.y,2.4,0,Math.PI*2); ctx.fill();
+        if(r.vy>-2.2){ explode(r.x,r.y,r.hue); rockets.splice(i,1); }
+      }
+      for(var j=sparks.length-1;j>=0;j--){
+        var s=sparks[j]; s.x+=s.vx; s.y+=s.vy; s.vy+=0.045; s.life-=0.013;
+        if(s.life<=0){ sparks.splice(j,1); continue; }
+        ctx.fillStyle="hsla("+s.hue+",88%,66%,"+s.life+")";
+        ctx.fillRect(s.x,s.y,2.2,2.2);
+      }
+      fwId=requestAnimationFrame(frame);
+    }
+    stopFireworks();
+    fwId=requestAnimationFrame(frame);
+  }
+  function stopFireworks(){ if(fwId){ cancelAnimationFrame(fwId); fwId=null; } }
+
+  /* ---------- 落款 -> 信 / 回看 ---------- */
+  $("againBtn").addEventListener("click", function(){
+    stopFireworks();
+    end.classList.add("hidden"); reel.classList.remove("hidden");
+    goTo(0); playing=true; startAt=performance.now(); prog=0; cancelAnimationFrame(rafId); rafId=requestAnimationFrame(tick); playTitle();
+  });
   $("letterBtn").addEventListener("click", function(){
+    stopFireworks();
     end.classList.add("hidden"); letter.classList.remove("hidden");
     var sheet=$("sheet"); sheet.innerHTML="";
-    var close=document.createElement("button"); close.className="close"; close.textContent="×"; close.addEventListener("click", function(){ letter.classList.add("hidden"); end.classList.remove("hidden"); }); sheet.appendChild(close);
+    var close=document.createElement("button"); close.className="close"; close.textContent="×";
+    close.addEventListener("click", function(){ letter.classList.add("hidden"); end.classList.remove("hidden"); startFireworks(); });
+    sheet.appendChild(close);
     LETTER.forEach(function(t){ var p=document.createElement("p"); p.textContent=t; sheet.appendChild(p); });
     sheet.scrollTop=0;
   });
@@ -433,8 +476,6 @@ h1,h2,p{margin:0}
   function musicOn(){ if(!audio){ audio=new Audio("song.mp3"); audio.loop=true; } audio.play().catch(function(){}); played=true; $("musicBtn").classList.add("on"); }
   function musicOff(){ if(audio) audio.pause(); played=false; $("musicBtn").classList.remove("on"); }
   $("musicBtn").addEventListener("click", function(){ played ? musicOff() : musicOn(); });
-
-  // 首次手势时若想自动播放在用户手势里可开启，这里保持默认关
 })();
 </script>
 </body>
