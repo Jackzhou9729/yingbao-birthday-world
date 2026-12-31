@@ -61,12 +61,11 @@ h1,h2,p{margin:0}
 .btn.ghost{background:#ffffff1f;color:#fff3dc;border:1px solid #ffffff47;box-shadow:none}
 
 .reel{position:absolute;top:0;left:0;width:100%;height:100%;z-index:5;background:#0a0a14;overflow:hidden}
-.frame{position:absolute;left:0;top:0;width:100%;height:100%;background-size:cover;background-position:center center;
-  background-repeat:no-repeat;opacity:0;transition:opacity .8s ease}
-.frame.on{opacity:1}
-@keyframes kenIn{from{transform:scale(1.015)}to{transform:scale(1.085)}}
-@keyframes kenOut{from{transform:scale(1.085)}to{transform:scale(1.015)}}
-@keyframes kenPan{from{transform:scale(1.04) translateY(1%)}to{transform:scale(1.09) translateY(-1%)}}
+.wash{position:absolute;left:0;top:0;width:100%;height:100%;background-size:cover;background-position:center center;
+  background-repeat:no-repeat;filter:blur(24px) saturate(1.1);transform:scale(1.18);opacity:.55}
+.photo{position:absolute;left:0;top:0;width:100%;height:100%;background-size:contain;background-position:center center;
+  background-repeat:no-repeat;opacity:0;transition:opacity .7s ease}
+.photo.on{opacity:1}
 .warm{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,214,160,.14) 0%,rgba(140,80,50,.05) 45%,rgba(70,40,25,.36) 100%)}
 .shade{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;
@@ -150,8 +149,9 @@ h1,h2,p{margin:0}
   </section>
 
   <section class="reel hidden" id="reel">
-    <div class="frame on" id="frameA"></div>
-    <div class="frame" id="frameB"></div>
+    <div class="wash" id="wash"></div>
+    <div class="photo on" id="photoA"></div>
+    <div class="photo" id="photoB"></div>
     <div class="warm"></div>
     <div class="shade"></div>
     <div class="bars" id="bars"></div>
@@ -264,9 +264,9 @@ h1,h2,p{margin:0}
     musicOn();
   });
 
-  var frameA=$("frameA"), frameB=$("frameB"), bars=$("bars"), cntEl=$("cnt"),
+  var wash=$("wash"), photoA=$("photoA"), photoB=$("photoB"), bars=$("bars"), cntEl=$("cnt"),
       likeBtn=$("likeBtn"), likeCount=$("likeCount"), heart=$("heart"), pauseIcon=$("pauseIcon"),
-      idx=0, playing=true, liked=false, rafId=null, startAt=0, prog=0, curLayer=0, loadToken=0;
+      idx=0, playing=true, liked=false, rafId=null, startAt=0, prog=0, curLayer=0;
 
   function build(){
     for(var i=0;i<N;i++){ var b=document.createElement("i"); b.innerHTML="<b></b>"; bars.appendChild(b); }
@@ -274,16 +274,15 @@ h1,h2,p{margin:0}
 
   function setPhoto(i){
     idx=Math.max(0,Math.min(N-1,i));
-    var show = curLayer===0 ? frameB : frameA;
-    var hide = curLayer===0 ? frameA : frameB;
-    var token = ++loadToken;
+    // 模糊衬底：铺满
+    wash.style.backgroundImage = "url(" + photos[idx] + ")";
+    // 完整照片：交叉淡入淡出
+    var show = curLayer===0 ? photoB : photoA;
+    var hide = curLayer===0 ? photoA : photoB;
     show.style.backgroundImage = "url(" + photos[idx] + ")";
     show.classList.add("on");
     hide.classList.remove("on");
     curLayer = 1 - curLayer;
-    var names=["kenIn","kenPan","kenOut"];
-    show.style.animation="none"; void show.offsetWidth;
-    show.style.animation=names[idx%3]+" "+((DUR+600)/1000)+"s ease-out both";
     var bs=bars.children;
     for(var k=0;k<N;k++){ bs[k].className = k<idx ? "done" : ""; if(k===idx) bs[k].querySelector("b").style.transform="scaleX(0)"; }
     cntEl.textContent="第 "+(idx+1)+" / "+N+" 张";
